@@ -1,0 +1,1 @@
+{ "description": "v1 markup, the oldest shape, with inline formatting. Should be migrated by deprecated[1].", "expect": "migrated", "source": "synthetic" }

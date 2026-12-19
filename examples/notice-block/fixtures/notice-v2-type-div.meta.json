@@ -1,0 +1,1 @@
+{ "description": "v2 markup: a <div> with a type class and a \"text\" attribute. Should be migrated by deprecated[0].", "expect": "migrated", "source": "synthetic" }

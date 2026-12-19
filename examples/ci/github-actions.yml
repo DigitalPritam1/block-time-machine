@@ -1,0 +1,23 @@
+# Example only: copy into .github/workflows/ in your plugin repository.
+# Commit package-lock.json so `npm ci` is reproducible.
+name: Block fixtures
+on: [push, pull_request]
+jobs:
+  block-time-machine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # Exit 1 = a fixture failed, 3 = engine packages missing. Both fail the job.
+      - run: npx btm check tests/block-fixtures --registrations tests/block-fixtures/registrations.mjs --json btm.json --html btm.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: block-time-machine-report
+          path: |
+            btm.json
+            btm.html

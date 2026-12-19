@@ -1,0 +1,1 @@
+{ "description": "A block from a plugin that is no longer registered, next to a valid block. Must be reported, not guessed.", "expect": "missing-registration", "source": "synthetic" }

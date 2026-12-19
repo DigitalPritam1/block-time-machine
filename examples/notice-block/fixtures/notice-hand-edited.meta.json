@@ -1,0 +1,1 @@
+{ "description": "Current markup with a hand-added inline style. No save() reproduces it, so it is invalid.", "expect": "invalid", "source": "synthetic", "notes": "Kept as a regression guard: the lab must keep flagging this, never auto-fix it." }

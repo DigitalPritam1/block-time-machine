@@ -1,0 +1,1 @@
+{ "description": "Comment attributes are not valid JSON, so \"type\" falls back to its default and the markup no longer matches.", "expect": "invalid", "source": "synthetic" }

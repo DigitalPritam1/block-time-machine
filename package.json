@@ -1,0 +1,45 @@
+{
+  "name": "block-time-machine",
+  "version": "0.1.0",
+  "description": "Local-first Gutenberg block compatibility lab: replay historical serialized block fixtures against your current block registrations using real @wordpress/blocks validation and deprecations.",
+  "type": "module",
+  "license": "GPL-2.0-or-later",
+  "private": true,
+  "bin": {
+    "btm": "./bin/btm.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./report": "./src/report/html.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "schema"
+  ],
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec test/",
+    "demo": "node bin/btm.mjs check examples/notice-block/fixtures --registrations examples/notice-block/registrations.mjs --html docs/demo/report.html --json docs/demo/report.json --allow-structure-only || true",
+    "check:examples": "node bin/btm.mjs check examples/notice-block/fixtures --registrations examples/notice-block/registrations.mjs"
+  },
+  "dependencies": {
+    "@wordpress/block-serialization-default-parser": "^6.4.1",
+    "@wordpress/blocks": "^17.4.1",
+    "@wordpress/element": "^10.4.1",
+    "jsdom": "^31.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "keywords": [
+    "wordpress",
+    "gutenberg",
+    "block-editor",
+    "block-validation",
+    "block-deprecation",
+    "fixtures",
+    "ci"
+  ]
+}
