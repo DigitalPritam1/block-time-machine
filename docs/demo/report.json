@@ -1,0 +1,503 @@
+{
+  "tool": "block-time-machine",
+  "toolVersion": "0.1.0",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-20T00:00:00.000Z",
+  "environment": {
+    "mode": "structure-only",
+    "node": "v26.13.1",
+    "engine": null,
+    "missingPackages": [
+      "jsdom",
+      "react",
+      "react-dom",
+      "@wordpress/element",
+      "@wordpress/blocks",
+      "@wordpress/block-serialization-default-parser"
+    ],
+    "notices": [
+      {
+        "level": "error",
+        "code": "engine-unavailable",
+        "message": "Real Gutenberg validation did not run. Missing packages: jsdom, react, react-dom, @wordpress/element, @wordpress/blocks, @wordpress/block-serialization-default-parser. Results show structure and registrations only; no block was validated."
+      }
+    ]
+  },
+  "policy": {
+    "failOn": [
+      "invalid",
+      "missing-registration",
+      "not-validated",
+      "error"
+    ],
+    "allowStructureOnly": true
+  },
+  "registrations": {
+    "files": [
+      "examples/notice-block/registrations.mjs"
+    ],
+    "blocks": [
+      {
+        "name": "btm-example/notice",
+        "deprecations": 2
+      },
+      {
+        "name": "btm-example/panel",
+        "deprecations": 0
+      },
+      {
+        "name": "btm-example/latest-posts",
+        "deprecations": 0
+      }
+    ],
+    "diagnostics": []
+  },
+  "summary": {
+    "fixtures": 10,
+    "passed": 0,
+    "failed": 10,
+    "byOutcome": {
+      "not-validated": 9,
+      "missing-registration": 1
+    },
+    "blocks": {
+      "unsupported": 1,
+      "not-validated": 14,
+      "missing-registration": 1
+    },
+    "exitCode": 1
+  },
+  "fixtures": [
+    {
+      "id": "examples/notice-block/fixtures/classic-freeform.html",
+      "sha256": "f525853df7d1072281271e4301615f5699fb118a5c6a9be32a343e5847b75083",
+      "bytes": 240,
+      "description": "Classic (freeform) content mixed with a block. The classic part is marked unsupported, not validated.",
+      "source": "synthetic",
+      "notes": null,
+      "expect": "unsupported",
+      "outcome": "not-validated",
+      "passed": false,
+      "verdict": "Expected \"unsupported\", but some blocks could not be validated without the engine.",
+      "structure": [],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "(classic content)",
+          "status": "unsupported",
+          "reason": "freeform",
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [
+            "Content outside block delimiters (classic content). WordPress hands it to the Classic block (core/freeform), applying wpautop. This lab does not register or validate the Classic block; review it manually or convert it to blocks in the editor."
+          ],
+          "diff": null,
+          "attributes": {},
+          "children": []
+        },
+        {
+          "path": "1",
+          "name": "btm-example/notice",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {},
+          "children": []
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    },
+    {
+      "id": "examples/notice-block/fixtures/dynamic-latest-posts.html",
+      "sha256": "b892068bb0c80d7d74a31e93386f59ff6610d6850983ca11f024cb7ae36e8726",
+      "bytes": 50,
+      "description": "Dynamic block (save returns null). Stored markup can be checked; server rendering cannot.",
+      "source": "synthetic",
+      "notes": null,
+      "expect": "unsupported",
+      "outcome": "not-validated",
+      "passed": false,
+      "verdict": "Expected \"unsupported\", but some blocks could not be validated without the engine.",
+      "structure": [],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "btm-example/latest-posts",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {
+            "count": 3
+          },
+          "children": []
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    },
+    {
+      "id": "examples/notice-block/fixtures/missing-registration.html",
+      "sha256": "da07b41364a68b6e1c377fe96f3fb122d721efd364d38c5aa0606f8bd86fd789",
+      "bytes": 360,
+      "description": "A block from a plugin that is no longer registered, next to a valid block. Must be reported, not guessed.",
+      "source": "synthetic",
+      "notes": null,
+      "expect": "missing-registration",
+      "outcome": "missing-registration",
+      "passed": false,
+      "verdict": "Expected \"missing-registration\", but some blocks could not be validated without the engine.",
+      "structure": [],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "acme/legacy-gallery",
+          "status": "missing-registration",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [
+            "No registration for \"acme/legacy-gallery\" was provided. In WordPress the editor keeps unknown blocks as an unsupported-block placeholder (core/missing) that preserves the original markup. Register the block in your registration file, or confirm the plugin that provided it is gone on purpose. Inner blocks below were still analyzed."
+          ],
+          "diff": null,
+          "attributes": {
+            "columns": 3
+          },
+          "children": []
+        },
+        {
+          "path": "1",
+          "name": "btm-example/notice",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {},
+          "children": []
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    },
+    {
+      "id": "examples/notice-block/fixtures/notice-hand-edited.html",
+      "sha256": "5a558448d7904c855f54a7b6b47d41e2d8eea6570b308e26df35090f93b74a8a",
+      "bytes": 237,
+      "description": "Current markup with a hand-added inline style. No save() reproduces it, so it is invalid.",
+      "source": "synthetic",
+      "notes": "Kept as a regression guard: the lab must keep flagging this, never auto-fix it.",
+      "expect": "invalid",
+      "outcome": "not-validated",
+      "passed": false,
+      "verdict": "Expected \"invalid\", but some blocks could not be validated without the engine.",
+      "structure": [],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "btm-example/notice",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {
+            "type": "warning"
+          },
+          "children": []
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    },
+    {
+      "id": "examples/notice-block/fixtures/notice-malformed-attributes.html",
+      "sha256": "e0d74e7db41af81e1d0a029aadba74c4fae326204f1a40e61ee3fd6d6e648828",
+      "bytes": 207,
+      "description": "Comment attributes are not valid JSON, so \"type\" falls back to its default and the markup no longer matches.",
+      "source": "synthetic",
+      "notes": null,
+      "expect": "invalid",
+      "outcome": "not-validated",
+      "passed": false,
+      "verdict": "Expected \"invalid\", but some blocks could not be validated without the engine.",
+      "structure": [
+        {
+          "code": "invalid-attributes-json",
+          "blockName": "btm-example/notice",
+          "line": 1,
+          "message": "The comment attributes of \"btm-example/notice\" are not valid JSON. Gutenberg's parser treats them as null, so every comment-stored attribute falls back to its default."
+        }
+      ],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "btm-example/notice",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {},
+          "children": []
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    },
+    {
+      "id": "examples/notice-block/fixtures/notice-v1-oldest.html",
+      "sha256": "afc84ac669a43acb6cb25dbcba8bed7453231b9e59c473b5f832f9d8ba0c9393",
+      "bytes": 144,
+      "description": "v1 markup, the oldest shape, with inline formatting. Should be migrated by deprecated[1].",
+      "source": "synthetic",
+      "notes": null,
+      "expect": "migrated",
+      "outcome": "not-validated",
+      "passed": false,
+      "verdict": "Expected \"migrated\", but some blocks could not be validated without the engine.",
+      "structure": [],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "btm-example/notice",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {},
+          "children": []
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    },
+    {
+      "id": "examples/notice-block/fixtures/notice-v2-type-div.html",
+      "sha256": "dcd2c04bf8d4fd1b2a1b3ebd69cdf71c135dceefeb8a938de04e8a30cb86cb97",
+      "bytes": 157,
+      "description": "v2 markup: a <div> with a type class and a \"text\" attribute. Should be migrated by deprecated[0].",
+      "source": "synthetic",
+      "notes": null,
+      "expect": "migrated",
+      "outcome": "not-validated",
+      "passed": false,
+      "verdict": "Expected \"migrated\", but some blocks could not be validated without the engine.",
+      "structure": [],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "btm-example/notice",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {
+            "type": "success"
+          },
+          "children": []
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    },
+    {
+      "id": "examples/notice-block/fixtures/notice-v3-current.html",
+      "sha256": "d76049683374581e50d7c540d527f3051ddd2885609e3d4331632e2cbd1d237e",
+      "bytes": 203,
+      "description": "Current markup (v3). Should validate as-is.",
+      "source": "synthetic",
+      "notes": null,
+      "expect": "valid",
+      "outcome": "not-validated",
+      "passed": false,
+      "verdict": "Expected \"valid\", but some blocks could not be validated without the engine.",
+      "structure": [],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "btm-example/notice",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {
+            "type": "warning"
+          },
+          "children": []
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    },
+    {
+      "id": "examples/notice-block/fixtures/panel-nested-invalid.html",
+      "sha256": "8b8f7cd698747027923731b833cabf78931fd71794619b3eca46f49bd1efcb79",
+      "bytes": 508,
+      "description": "A valid container whose second inner block is invalid. The failure must be reported at the nested path.",
+      "source": "synthetic",
+      "notes": null,
+      "expect": "invalid",
+      "outcome": "not-validated",
+      "passed": false,
+      "verdict": "Expected \"invalid\", but some blocks could not be validated without the engine.",
+      "structure": [],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "btm-example/panel",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {},
+          "children": [
+            {
+              "path": "0.0",
+              "name": "btm-example/notice",
+              "status": "not-validated",
+              "reason": null,
+              "deprecation": null,
+              "issues": [],
+              "notes": [],
+              "hints": [],
+              "diff": null,
+              "attributes": {},
+              "children": []
+            },
+            {
+              "path": "0.1",
+              "name": "btm-example/notice",
+              "status": "not-validated",
+              "reason": null,
+              "deprecation": null,
+              "issues": [],
+              "notes": [],
+              "hints": [],
+              "diff": null,
+              "attributes": {},
+              "children": []
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    },
+    {
+      "id": "examples/notice-block/fixtures/panel-nested-mixed.html",
+      "sha256": "57bf4301094bb5df77ff383704e242be2be40dcb3f505785df207ecfcd615004",
+      "bytes": 476,
+      "description": "Container with inner blocks of two different ages. The panel is valid; one inner notice needs migration.",
+      "source": "synthetic",
+      "notes": null,
+      "expect": "migrated",
+      "outcome": "not-validated",
+      "passed": false,
+      "verdict": "Expected \"migrated\", but some blocks could not be validated without the engine.",
+      "structure": [],
+      "analysisNotes": [
+        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
+      ],
+      "blocks": [
+        {
+          "path": "0",
+          "name": "btm-example/panel",
+          "status": "not-validated",
+          "reason": null,
+          "deprecation": null,
+          "issues": [],
+          "notes": [],
+          "hints": [],
+          "diff": null,
+          "attributes": {},
+          "children": [
+            {
+              "path": "0.0",
+              "name": "btm-example/notice",
+              "status": "not-validated",
+              "reason": null,
+              "deprecation": null,
+              "issues": [],
+              "notes": [],
+              "hints": [],
+              "diff": null,
+              "attributes": {},
+              "children": []
+            },
+            {
+              "path": "0.1",
+              "name": "btm-example/notice",
+              "status": "not-validated",
+              "reason": null,
+              "deprecation": null,
+              "issues": [],
+              "notes": [],
+              "hints": [],
+              "diff": null,
+              "attributes": {},
+              "children": []
+            }
+          ]
+        }
+      ],
+      "proposed": null,
+      "engineLog": []
+    }
+  ]
+}

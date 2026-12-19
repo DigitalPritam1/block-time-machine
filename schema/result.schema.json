@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/block-time-machine/result.schema.json",
+  "title": "Block Time Machine result",
+  "description": "Machine-readable output of `btm check --json`. schemaVersion 1.",
+  "type": "object",
+  "required": ["tool", "toolVersion", "schemaVersion", "generatedAt", "environment", "policy", "registrations", "summary", "fixtures"],
+  "properties": {
+    "tool": { "const": "block-time-machine" },
+    "toolVersion": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "environment": {
+      "type": "object",
+      "required": ["mode", "node", "engine", "missingPackages", "notices"],
+      "properties": {
+        "mode": { "enum": ["full", "structure-only"] },
+        "node": { "type": "string" },
+        "engine": { "type": ["object", "null"], "additionalProperties": { "type": "string" } },
+        "missingPackages": { "type": "array", "items": { "type": "string" } },
+        "notices": { "type": "array", "items": { "$ref": "#/$defs/notice" } }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "properties": {
+        "failOn": { "type": "array", "items": { "$ref": "#/$defs/status" } },
+        "allowStructureOnly": { "type": "boolean" }
+      }
+    },
+    "registrations": {
+      "type": "object",
+      "properties": {
+        "files": { "type": "array", "items": { "type": "string" } },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "deprecations"],
+            "properties": { "name": { "type": "string" }, "deprecations": { "type": "integer" } }
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": { "enum": ["error", "warning"] },
+              "block": { "type": ["string", "null"] },
+              "message": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["fixtures", "passed", "failed", "byOutcome", "blocks", "exitCode"],
+      "properties": {
+        "fixtures": { "type": "integer" },
+        "passed": { "type": "integer" },
+        "failed": { "type": "integer" },
+        "byOutcome": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "blocks": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "exitCode": { "enum": [0, 1, 2, 3] }
+      }
+    },
+    "fixtures": { "type": "array", "items": { "$ref": "#/$defs/fixture" } }
+  },
+  "$defs": {
+    "status": { "enum": ["valid", "migrated", "unsupported", "not-validated", "missing-registration", "invalid", "error"] },
+    "notice": {
+      "type": "object",
+      "required": ["level", "code", "message"],
+      "properties": {
+        "level": { "enum": ["info", "warning", "error"] },
+        "code": { "type": "string" },
+        "message": { "type": "string" }
+      }
+    },
+    "diffRow": {
+      "type": "object",
+      "required": ["op", "text"],
+      "properties": { "op": { "enum": [" ", "-", "+"] }, "text": { "type": "string" } }
+    },
+    "fixture": {
+      "type": "object",
+      "required": ["id", "sha256", "outcome", "passed", "verdict", "structure", "blocks"],
+      "properties": {
+        "id": { "type": "string", "description": "Path relative to the working directory." },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "bytes": { "type": "integer" },
+        "description": { "type": ["string", "null"] },
+        "source": { "type": ["string", "null"] },
+        "notes": { "type": ["string", "null"] },
+        "expect": { "type": ["string", "null"] },
+        "outcome": { "$ref": "#/$defs/status" },
+        "passed": { "type": "boolean" },
+        "verdict": { "type": "string" },
+        "structure": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "code": { "enum": ["invalid-attributes-json", "unclosed-block", "stray-closer", "mismatched-closer"] },
+              "blockName": { "type": "string" },
+              "line": { "type": "integer" },
+              "message": { "type": "string" }
+            }
+          }
+        },
+        "analysisNotes": { "type": "array", "items": { "type": "string" } },
+        "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } },
+        "proposed": {
+          "description": "Re-save preview from serialize(). Null when any block is invalid, missing or classic, or in structure-only mode. Never written to disk.",
+          "type": ["object", "null"],
+          "properties": {
+            "changed": { "type": "boolean" },
+            "content": { "type": "string" },
+            "rows": { "type": "array", "items": { "$ref": "#/$defs/diffRow" } }
+          }
+        },
+        "engineLog": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "block": {
+      "type": "object",
+      "required": ["path", "name", "status", "issues", "notes", "hints", "children"],
+      "properties": {
+        "path": { "type": "string", "description": "Dot-separated index path, e.g. 0.1 for the second inner block of the first block." },
+        "name": { "type": "string" },
+        "status": { "$ref": "#/$defs/status" },
+        "reason": { "enum": [null, "dynamic", "freeform", "engine-error"] },
+        "deprecation": {
+          "type": ["object", "null"],
+          "properties": {
+            "index": { "type": ["integer", "null"] },
+            "confirmed": { "type": "boolean" },
+            "via": { "enum": ["save-match", "isEligible", "unattributed"] }
+          }
+        },
+        "issues": { "type": "array", "items": { "type": "string" } },
+        "notes": { "type": "array", "items": { "type": "string" } },
+        "hints": { "type": "array", "items": { "type": "string" } },
+        "diff": {
+          "type": ["object", "null"],
+          "properties": {
+            "generated": { "type": "string" },
+            "stored": { "type": "string" },
+            "rows": { "type": "array", "items": { "$ref": "#/$defs/diffRow" } }
+          }
+        },
+        "attributes": { "type": "object" },
+        "children": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+      }
+    }
+  }
+}

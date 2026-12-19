@@ -1,0 +1,1 @@
+{ "description": "A valid container whose second inner block is invalid. The failure must be reported at the nested path.", "expect": "invalid", "source": "synthetic" }

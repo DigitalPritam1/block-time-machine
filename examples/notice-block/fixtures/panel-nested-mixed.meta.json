@@ -1,0 +1,1 @@
+{ "description": "Container with inner blocks of two different ages. The panel is valid; one inner notice needs migration.", "expect": "migrated", "source": "synthetic" }

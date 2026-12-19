@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="generator" content="block-time-machine 0.1.0">
+<title>Block Time Machine report: 0/10 passed</title>
+<!--
+  Block Time Machine
+  Designer: Pritam Sonone
+  Website:  https://www.digitalpritam.in
+  Email:    contact@digitalpritam.in
+  Created:  2026-12-20
+-->
+<meta name="designer" content="Pritam Sonone" data-website="https://www.digitalpritam.in" data-email="contact@digitalpritam.in" data-project="Block Time Machine" data-created="2026-12-20">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Block Time Machine","dateCreated":"2026-12-20","creator":{"@type":"Person","name":"Pritam Sonone","url":"https://www.digitalpritam.in","email":"contact@digitalpritam.in"}}</script>
+<style>
+:root{--bg:#f7f7f5;--panel:#fff;--ink:#1d1d1f;--muted:#55565b;--line:#dcdcd6;--accent:#3858e9;--accent-ink:#fff;--focus:#3858e9;
+--ok:#0b6b2b;--ok-bg:#e3f4e8;--mig:#6a3fb5;--mig-bg:#efe8fb;--uns:#7a5200;--uns-bg:#fbf0d9;--nv:#4b5563;--nv-bg:#eceef1;--bad:#b3261e;--bad-bg:#fbe4e2;
+--minus-bg:#fde8e7;--plus-bg:#e4f3e7;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0f12;--panel:#17181c;--ink:#ececef;--muted:#a6a8b0;--line:#2c2e35;--accent:#8ea2ff;--accent-ink:#0e0f12;--focus:#8ea2ff;
+--ok:#7ddc9a;--ok-bg:#12301d;--mig:#c9b3ff;--mig-bg:#271d3d;--uns:#f2c46b;--uns-bg:#33270e;--nv:#c3c8d1;--nv-bg:#262a31;--bad:#ff9b93;--bad-bg:#3a1714;--minus-bg:#3a1714;--plus-bg:#12301d}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:1rem;top:-3rem;background:var(--accent);color:var(--accent-ink);padding:.5rem .9rem;border-radius:6px;z-index:10;text-decoration:none;font-weight:600}
+.skip:focus{top:1rem}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+.top{border-bottom:1px solid var(--line);background:var(--panel)}
+.top .wrap{display:flex;gap:1rem;align-items:center;padding-top:1.25rem;padding-bottom:1.25rem;flex-wrap:wrap}
+.mark{width:40px;height:40px;flex:none}
+h1{font-size:1.5rem;line-height:1.2;margin:0;letter-spacing:-.01em}
+.sub-title{margin:.15rem 0 0;color:var(--muted);font-size:.95rem}
+.mode{margin-left:auto;font:600 .8rem/1 var(--mono);padding:.45rem .65rem;border-radius:999px;border:1px solid var(--line)}
+.mode.full{color:var(--ok);background:var(--ok-bg);border-color:transparent}
+.mode.structure-only{color:var(--bad);background:var(--bad-bg);border-color:transparent}
+main{padding:1.5rem 0 3rem}
+section{margin-bottom:2rem}
+h2{font-size:1.15rem;margin:0 0 .75rem}
+h3{font-size:1.05rem;margin:0;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+h4{font-size:.95rem;margin:1rem 0 .4rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem}
+.card .num{font:700 1.75rem/1.1 var(--sans);letter-spacing:-.02em}
+.card .lbl{color:var(--muted);font-size:.85rem}
+.counts{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;padding:0;list-style:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem}
+.notices{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.notices li{padding:.6rem .8rem;border-radius:8px;border-left:4px solid var(--nv);background:var(--nv-bg)}
+.notices li.l-warning{border-color:var(--uns);background:var(--uns-bg)}
+.notices li.l-error{border-color:var(--bad);background:var(--bad-bg)}
+.lvl{font:700 .72rem/1 var(--mono);text-transform:uppercase;letter-spacing:.04em;margin-right:.4rem}
+table.simple{border-collapse:collapse;width:100%;font-size:.92rem}
+table.simple caption{text-align:left;font-weight:600;padding-bottom:.4rem}
+table.simple th,table.simple td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
+.badge{display:inline-flex;align-items:center;gap:.3rem;font:600 .78rem/1 var(--sans);padding:.3rem .55rem;border-radius:999px;white-space:nowrap}
+.badge .glyph{font-family:var(--mono)}
+.badge-extra{font-weight:500;opacity:.9}
+.s-valid{color:var(--ok);background:var(--ok-bg)}
+.s-migrated{color:var(--mig);background:var(--mig-bg)}
+.s-unsupported{color:var(--uns);background:var(--uns-bg)}
+.s-not-validated{color:var(--nv);background:var(--nv-bg)}
+.s-missing-registration,.s-invalid,.s-error{color:var(--bad);background:var(--bad-bg)}
+.filters{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end;margin-bottom:1rem}
+.filters fieldset{border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;margin:0;display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+.filters legend{font-weight:600;font-size:.85rem;padding:0 .3rem}
+.filters label{font-size:.9rem;display:inline-flex;gap:.35rem;align-items:center;min-height:32px}
+.filters input[type=search]{font:inherit;padding:.45rem .6rem;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);min-width:16rem}
+.search-label{display:grid;gap:.25rem;font-size:.85rem;font-weight:600}
+.fixture{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:12px;padding:1rem 1.1rem;margin-bottom:1rem}
+.fixture.is-fail{border-left-color:var(--bad)}
+.fixture-head{display:flex;justify-content:space-between;gap:.75rem;flex-wrap:wrap;align-items:center}
+.verdict{font:700 .75rem/1 var(--mono);text-transform:uppercase;padding:.35rem .5rem;border-radius:6px}
+.v-pass{color:var(--ok);background:var(--ok-bg)}.v-fail{color:var(--bad);background:var(--bad-bg)}
+.desc{margin:.6rem 0 .2rem}
+.verdict-reason{margin:.2rem 0;color:var(--muted);font-size:.92rem}
+dl.meta{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;margin:.5rem 0;font-size:.85rem}
+dl.meta div{display:flex;gap:.4rem;align-items:center}dl.meta dt{color:var(--muted)}dl.meta dd{margin:0}
+code{font-family:var(--mono);font-size:.88em}
+.hash{color:var(--muted)}
+.tree{list-style:none;margin:0;padding-left:1.1rem;border-left:2px solid var(--line)}
+.tree.root{padding-left:0;border-left:0}
+.node{margin:.5rem 0;padding-left:.4rem}
+.node-head{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.bname{font-weight:600}
+.path{color:var(--muted);font:.78rem var(--mono)}
+.hint{margin:.35rem 0;font-size:.9rem;max-width:75ch}
+.note{margin:.35rem 0;font-size:.88rem;color:var(--muted);max-width:75ch}
+.issues{margin:.35rem 0;padding-left:1.2rem;font-size:.88rem;color:var(--bad)}
+.callout{padding:.6rem .9rem;border-radius:8px;margin:.6rem 0}
+.callout h4{margin:0 0 .3rem}.callout ul{margin:0;padding-left:1.1rem}
+.callout.warn{background:var(--uns-bg);color:var(--ink);border-left:4px solid var(--uns)}
+details{margin:.4rem 0}
+summary{cursor:pointer;font-weight:600;font-size:.9rem;min-height:28px;padding:.15rem 0}
+details.mini summary{font-weight:500;color:var(--muted)}
+pre{margin:.4rem 0;padding:.75rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:auto;font-size:.82rem;line-height:1.5;max-height:28rem}
+.diff-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px;margin:.4rem 0;max-height:28rem}
+table.diff{border-collapse:collapse;width:100%;font-size:.82rem}
+table.diff caption{text-align:left;padding:.5rem .7rem;font-weight:600;background:var(--bg);border-bottom:1px solid var(--line)}
+.legend{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:.2rem}
+.key{display:inline-block;width:1.2rem;text-align:center;border-radius:4px;font-family:var(--mono)}
+.k-minus{background:var(--minus-bg)}.k-plus{background:var(--plus-bg)}
+table.diff th{width:2rem;text-align:center;font-family:var(--mono);color:var(--muted);vertical-align:top;padding:.15rem .3rem;user-select:none}
+table.diff td{padding:.15rem .6rem;white-space:pre;vertical-align:top}
+tr.d-minus{background:var(--minus-bg)}tr.d-plus{background:var(--plus-bg)}
+.count-live{font-size:.9rem;color:var(--muted);margin:0 0 .75rem}
+footer{border-top:1px solid var(--line);padding:1.25rem 0;color:var(--muted);font-size:.85rem}
+@media (prefers-reduced-motion:no-preference){.fixture{transition:border-color .2s ease}}
+@media print{.filters,.skip{display:none!important}details{display:block}.fixture{break-inside:avoid}}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true" focusable="false"><metadata><desc>Designer: Pritam Sonone. Website: https://www.digitalpritam.in. Email: contact@digitalpritam.in. Project: Block Time Machine.</desc></metadata></svg>
+<a class="skip" href="#fixtures">Skip to fixtures</a>
+<header class="top" role="banner"><div class="wrap">
+<svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="10" fill="var(--accent)"/><circle cx="20" cy="20" r="11" fill="none" stroke="var(--accent-ink)" stroke-width="2.5"/><path d="M20 13v7l5 3" fill="none" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M8 20a12 12 0 0 1 3-8" fill="none" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linecap="round"/></svg>
+<div><h1>Block Time Machine report</h1><p class="sub-title">Generated 2026-12-20T00:00:00.000Z with Node v26.13.1</p></div>
+<span class="mode structure-only">Structure only: not validated</span>
+</div></header>
+<main id="main" class="wrap">
+<section aria-labelledby="summary-h">
+<h2 id="summary-h">Summary</h2>
+<div class="cards">
+<div class="card"><div class="num">0/10</div><div class="lbl">fixtures passed</div></div>
+<div class="card"><div class="num">10</div><div class="lbl">fixtures failed</div></div>
+<div class="card"><div class="num">16</div><div class="lbl">blocks analyzed</div></div>
+<div class="card"><div class="num"><code>1</code></div><div class="lbl">CI exit code</div></div>
+</div>
+<h3 class="sr-only">Blocks by status</h3>
+<ul class="counts" aria-label="Blocks by status"><li><span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported <span class="badge-extra">1</span></span></li><li><span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated <span class="badge-extra">14</span></span></li><li><span class="badge s-missing-registration"><span class="glyph" aria-hidden="true">!</span>Missing registration <span class="badge-extra">1</span></span></li></ul>
+</section>
+<section aria-labelledby="env-h">
+<h2 id="env-h">Environment and limits</h2>
+<div class="panel"><ul class="notices"><li class="l-error"><span class="lvl">error</span>Real Gutenberg validation did not run. Missing packages: jsdom, react, react-dom, @wordpress/element, @wordpress/blocks, @wordpress/block-serialization-default-parser. Results show structure and registrations only; no block was validated.</li></ul>
+
+</div>
+</section>
+<section aria-labelledby="reg-h">
+<h2 id="reg-h">Registrations</h2>
+<div class="panel">
+<table class="simple"><caption>Blocks registered from examples/notice-block/registrations.mjs</caption><thead><tr><th scope="col">Block</th><th scope="col">Deprecations</th></tr></thead><tbody><tr><th scope="row"><code>btm-example/notice</code></th><td>2</td></tr><tr><th scope="row"><code>btm-example/panel</code></th><td>0</td></tr><tr><th scope="row"><code>btm-example/latest-posts</code></th><td>0</td></tr></tbody></table>
+
+</div>
+</section>
+<section id="fixtures" aria-labelledby="fix-h" tabindex="-1">
+<h2 id="fix-h">Fixtures</h2>
+<form class="filters" id="filters" hidden role="search" aria-label="Filter fixtures" onsubmit="return false">
+<fieldset><legend>Show outcomes</legend>
+<label><input type="checkbox" value="not-validated" checked> Not validated (9)</label><label><input type="checkbox" value="missing-registration" checked> Missing registration (1)</label>
+</fieldset>
+<label class="search-label" for="fixture-search">Search fixtures<input type="search" id="fixture-search" autocomplete="off" placeholder="File name or description"></label>
+</form>
+<p class="count-live" id="fixture-count" aria-live="polite">Showing 10 of 10 fixtures</p>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-classic-freeform-html" aria-labelledby="f-examples-notice-block-fixtures-classic-freeform-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/classic-freeform.html classic (freeform) content mixed with a block. the classic part is marked unsupported, not validated.">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-classic-freeform-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/classic-freeform.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+</header>
+<p class="desc">Classic (freeform) content mixed with a block. The classic part is marked unsupported, not validated.</p>
+<p class="verdict-reason">Expected &quot;unsupported&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">f525853df7d10722</code></dd></div></dl>
+
+<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">(classic content)</code> <span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported <span class="badge-extra">classic content</span></span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> Content outside block delimiters (classic content). WordPress hands it to the Classic block (core/freeform), applying wpautop. This lab does not register or validate the Classic block; review it manually or convert it to blocks in the editor.</p></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#1</span></div></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;p&gt;This paragraph was written in the classic editor, before blocks.&lt;/p&gt;
+
+&lt;!-- wp:btm-example/notice --&gt;
+&lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;A block added later.&lt;/p&gt;&lt;/aside&gt;
+&lt;!-- /wp:btm-example/notice --&gt;
+</code></pre></details>
+</article>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-dynamic-latest-posts-html" aria-labelledby="f-examples-notice-block-fixtures-dynamic-latest-posts-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/dynamic-latest-posts.html dynamic block (save returns null). stored markup can be checked; server rendering cannot.">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-dynamic-latest-posts-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/dynamic-latest-posts.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+</header>
+<p class="desc">Dynamic block (save returns null). Stored markup can be checked; server rendering cannot.</p>
+<p class="verdict-reason">Expected &quot;unsupported&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">b892068bb0c80d7d</code></dd></div></dl>
+
+<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/latest-posts</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;count&quot;: 3
+}</code></pre></details></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/latest-posts {&quot;count&quot;:3} /--&gt;
+</code></pre></details>
+</article>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-missing-registration-html" aria-labelledby="f-examples-notice-block-fixtures-missing-registration-html-h" data-outcome="missing-registration" data-passed="false" data-search="examples/notice-block/fixtures/missing-registration.html a block from a plugin that is no longer registered, next to a valid block. must be reported, not guessed.">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-missing-registration-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/missing-registration.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-missing-registration"><span class="glyph" aria-hidden="true">!</span>Missing registration</span></div>
+</header>
+<p class="desc">A block from a plugin that is no longer registered, next to a valid block. Must be reported, not guessed.</p>
+<p class="verdict-reason">Expected &quot;missing-registration&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-missing-registration"><span class="glyph" aria-hidden="true">!</span>Missing registration</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">da07b41364a68b6e</code></dd></div></dl>
+
+<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">acme/legacy-gallery</code> <span class="badge s-missing-registration"><span class="glyph" aria-hidden="true">!</span>Missing registration</span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> No registration for &quot;acme/legacy-gallery&quot; was provided. In WordPress the editor keeps unknown blocks as an unsupported-block placeholder (core/missing) that preserves the original markup. Register the block in your registration file, or confirm the plugin that provided it is gone on purpose. Inner blocks below were still analyzed.</p><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;columns&quot;: 3
+}</code></pre></details></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#1</span></div></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:acme/legacy-gallery {&quot;columns&quot;:3} --&gt;
+&lt;div class=&quot;legacy-gallery legacy-gallery--3&quot;&gt;&lt;figure&gt;&lt;img src=&quot;a.jpg&quot; alt=&quot;A&quot;/&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;!-- /wp:acme/legacy-gallery --&gt;
+
+&lt;!-- wp:btm-example/notice --&gt;
+&lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;A known block next to an unknown one.&lt;/p&gt;&lt;/aside&gt;
+&lt;!-- /wp:btm-example/notice --&gt;
+</code></pre></details>
+</article>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-hand-edited-html" aria-labelledby="f-examples-notice-block-fixtures-notice-hand-edited-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-hand-edited.html current markup with a hand-added inline style. no save() reproduces it, so it is invalid.">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-notice-hand-edited-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-hand-edited.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+</header>
+<p class="desc">Current markup with a hand-added inline style. No save() reproduces it, so it is invalid.</p>
+<p class="verdict-reason">Expected &quot;invalid&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">5a558448d7904c85</code></dd></div></dl>
+<p class="note">Kept as a regression guard: the lab must keep flagging this, never auto-fix it.</p>
+<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;type&quot;: &quot;warning&quot;
+}</code></pre></details></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/notice {&quot;type&quot;:&quot;warning&quot;} --&gt;
+&lt;aside class=&quot;notice notice--warning&quot; role=&quot;note&quot; style=&quot;border:2px solid red&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;Someone edited this in the code editor.&lt;/p&gt;&lt;/aside&gt;
+&lt;!-- /wp:btm-example/notice --&gt;
+</code></pre></details>
+</article>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-malformed-attributes-html" aria-labelledby="f-examples-notice-block-fixtures-notice-malformed-attributes-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-malformed-attributes.html comment attributes are not valid json, so &quot;type&quot; falls back to its default and the markup no longer matches.">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-notice-malformed-attributes-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-malformed-attributes.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+</header>
+<p class="desc">Comment attributes are not valid JSON, so &quot;type&quot; falls back to its default and the markup no longer matches.</p>
+<p class="verdict-reason">Expected &quot;invalid&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">e0d74e7db41af81e</code></dd></div></dl>
+
+<div class="callout warn"><h4>Structural problems</h4><ul><li>Line 1: The comment attributes of &quot;btm-example/notice&quot; are not valid JSON. Gutenberg&#39;s parser treats them as null, so every comment-stored attribute falls back to its default.</li></ul></div><p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/notice {&quot;type&quot;:&quot;warning&quot;,} --&gt;
+&lt;aside class=&quot;notice notice--warning&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;Trailing comma in the delimiter JSON.&lt;/p&gt;&lt;/aside&gt;
+&lt;!-- /wp:btm-example/notice --&gt;
+</code></pre></details>
+</article>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-v1-oldest-html" aria-labelledby="f-examples-notice-block-fixtures-notice-v1-oldest-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-v1-oldest.html v1 markup, the oldest shape, with inline formatting. should be migrated by deprecated[1].">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-notice-v1-oldest-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-v1-oldest.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+</header>
+<p class="desc">v1 markup, the oldest shape, with inline formatting. Should be migrated by deprecated[1].</p>
+<p class="verdict-reason">Expected &quot;migrated&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">afc84ac669a43acb</code></dd></div></dl>
+
+<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/notice --&gt;
+&lt;div class=&quot;notice-box&quot;&gt;&lt;p&gt;Welcome to the &lt;strong&gt;old&lt;/strong&gt; notice.&lt;/p&gt;&lt;/div&gt;
+&lt;!-- /wp:btm-example/notice --&gt;
+</code></pre></details>
+</article>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-v2-type-div-html" aria-labelledby="f-examples-notice-block-fixtures-notice-v2-type-div-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-v2-type-div.html v2 markup: a &lt;div&gt; with a type class and a &quot;text&quot; attribute. should be migrated by deprecated[0].">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-notice-v2-type-div-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-v2-type-div.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+</header>
+<p class="desc">v2 markup: a &lt;div&gt; with a type class and a &quot;text&quot; attribute. Should be migrated by deprecated[0].</p>
+<p class="verdict-reason">Expected &quot;migrated&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">dcd2c04bf8d4fd1b</code></dd></div></dl>
+
+<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;type&quot;: &quot;success&quot;
+}</code></pre></details></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/notice {&quot;type&quot;:&quot;success&quot;} --&gt;
+&lt;div class=&quot;notice notice--success&quot;&gt;&lt;p&gt;Your settings were saved.&lt;/p&gt;&lt;/div&gt;
+&lt;!-- /wp:btm-example/notice --&gt;
+</code></pre></details>
+</article>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-v3-current-html" aria-labelledby="f-examples-notice-block-fixtures-notice-v3-current-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-v3-current.html current markup (v3). should validate as-is.">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-notice-v3-current-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-v3-current.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+</header>
+<p class="desc">Current markup (v3). Should validate as-is.</p>
+<p class="verdict-reason">Expected &quot;valid&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">d76049683374581e</code></dd></div></dl>
+
+<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;type&quot;: &quot;warning&quot;
+}</code></pre></details></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/notice {&quot;type&quot;:&quot;warning&quot;} --&gt;
+&lt;aside class=&quot;notice notice--warning&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;Back up your site before updating.&lt;/p&gt;&lt;/aside&gt;
+&lt;!-- /wp:btm-example/notice --&gt;
+</code></pre></details>
+</article>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-panel-nested-invalid-html" aria-labelledby="f-examples-notice-block-fixtures-panel-nested-invalid-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/panel-nested-invalid.html a valid container whose second inner block is invalid. the failure must be reported at the nested path.">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-panel-nested-invalid-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/panel-nested-invalid.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+</header>
+<p class="desc">A valid container whose second inner block is invalid. The failure must be reported at the nested path.</p>
+<p class="verdict-reason">Expected &quot;invalid&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">8b8f7cd698747027</code></dd></div></dl>
+
+<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/panel</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><ol class="tree"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0.0</span></div></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0.1</span></div></li></ol></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/panel --&gt;
+&lt;section class=&quot;panel&quot;&gt;&lt;h2 class=&quot;panel__title&quot;&gt;Broken child&lt;/h2&gt;&lt;div class=&quot;panel__body&quot;&gt;&lt;!-- wp:btm-example/notice --&gt;
+&lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;This one is fine.&lt;/p&gt;&lt;/aside&gt;
+&lt;!-- /wp:btm-example/notice --&gt;
+
+&lt;!-- wp:btm-example/notice --&gt;
+&lt;aside class=&quot;notice notice--info&quot; role=&quot;alert&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;This one has a changed role.&lt;/p&gt;&lt;/aside&gt;
+&lt;!-- /wp:btm-example/notice --&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;!-- /wp:btm-example/panel --&gt;
+</code></pre></details>
+</article>
+<article class="fixture is-fail" id="f-examples-notice-block-fixtures-panel-nested-mixed-html" aria-labelledby="f-examples-notice-block-fixtures-panel-nested-mixed-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/panel-nested-mixed.html container with inner blocks of two different ages. the panel is valid; one inner notice needs migration.">
+<header class="fixture-head">
+<h3 id="f-examples-notice-block-fixtures-panel-nested-mixed-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/panel-nested-mixed.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+</header>
+<p class="desc">Container with inner blocks of two different ages. The panel is valid; one inner notice needs migration.</p>
+<p class="verdict-reason">Expected &quot;migrated&quot;, but some blocks could not be validated without the engine.</p>
+<dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">57bf4301094bb5df</code></dd></div></dl>
+
+<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/panel</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><ol class="tree"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0.0</span></div></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0.1</span></div></li></ol></li></ol>
+
+<details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/panel --&gt;
+&lt;section class=&quot;panel&quot;&gt;&lt;h2 class=&quot;panel__title&quot;&gt;Release notes&lt;/h2&gt;&lt;div class=&quot;panel__body&quot;&gt;&lt;!-- wp:btm-example/notice --&gt;
+&lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;Current notice inside a panel.&lt;/p&gt;&lt;/aside&gt;
+&lt;!-- /wp:btm-example/notice --&gt;
+
+&lt;!-- wp:btm-example/notice --&gt;
+&lt;div class=&quot;notice-box&quot;&gt;&lt;p&gt;Old v1 notice inside a panel.&lt;/p&gt;&lt;/div&gt;
+&lt;!-- /wp:btm-example/notice --&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;!-- /wp:btm-example/panel --&gt;
+</code></pre></details>
+</article>
+</section>
+</main>
+<footer class="wrap" role="contentinfo"><p>Block Time Machine 0.1.0, result schema v1. Fixture files were only read; nothing in them was changed. This page works offline and makes no network requests.</p></footer>
+<script>window.__DESIGN_CREDITS__={designer:"Pritam Sonone",website:"https://www.digitalpritam.in",email:"contact@digitalpritam.in",project:"Block Time Machine",createdDate:"2026-12-20"};console.log("%cBlock Time Machine report, designed by Pritam Sonone (https://www.digitalpritam.in)","color:#3858e9;font-weight:600");
+(function(){
+var bar=document.getElementById('filters');if(!bar)return;bar.hidden=false;
+var boxes=[].slice.call(bar.querySelectorAll('input[type=checkbox]'));
+var search=document.getElementById('fixture-search');
+var items=[].slice.call(document.querySelectorAll('.fixture'));
+var live=document.getElementById('fixture-count');
+function apply(){var on=boxes.filter(function(b){return b.checked}).map(function(b){return b.value});
+var q=(search.value||'').trim().toLowerCase();var shown=0;
+items.forEach(function(el){var ok=on.indexOf(el.getAttribute('data-outcome'))>-1&&(!q||el.getAttribute('data-search').indexOf(q)>-1);el.hidden=!ok;if(ok)shown++;});
+live.textContent='Showing '+shown+' of '+items.length+' fixtures';}
+boxes.forEach(function(b){b.addEventListener('change',apply)});search.addEventListener('input',apply);apply();
+})();
+</script>
+</body>
+</html>

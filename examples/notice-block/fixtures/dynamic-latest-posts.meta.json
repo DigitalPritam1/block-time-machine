@@ -1,0 +1,1 @@
+{ "description": "Dynamic block (save returns null). Stored markup can be checked; server rendering cannot.", "expect": "unsupported", "source": "synthetic" }
