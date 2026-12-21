@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">Block Time Machine</title>
+  <desc id="d">Replay old Gutenberg block markup against your current blocks. Old markup v1 and v2 migrate through deprecations, current v3 validates.</desc>
+  <metadata><desc>Block Time Machine. Designer: Pritam Sonone, https://www.digitalpritam.in, contact@digitalpritam.in</desc></metadata>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1526"/>
+      <stop offset="1" stop-color="#05070d"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".5" r=".45">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#94a3b8" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="320" rx="20" fill="url(#grid)"/>
+  <rect width="1280" height="320" rx="20" fill="url(#glow)"/>
+
+  <!-- logo -->
+  <g transform="translate(64 96) scale(1)">
+    <rect width="128" height="128" rx="28" fill="#0b1220" stroke="#7dd3fc" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M 30.5 44.5 A 40 40 0 1 1 26 70" fill="none" stroke="url(#ac)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 18 36 L 31 46 L 40 32" fill="none" stroke="url(#ac)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="44" y="44" width="40" height="40" rx="8" fill="#0b1220" stroke="#e2e8f0" stroke-width="4"/>
+    <path d="M64 52 V64 L72 70" fill="none" stroke="#7dd3fc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="64" cy="64" r="3" fill="#e2e8f0"/>
+  </g>
+
+  <g font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <text x="224" y="148" fill="#f8fafc" font-size="52" font-weight="700" letter-spacing="-1">Block Time Machine</text>
+    <text x="226" y="186" fill="#94a3b8" font-size="21">Replay old Gutenberg block markup against your current blocks,</text>
+    <text x="226" y="214" fill="#94a3b8" font-size="21">before your users see "unexpected or invalid content".</text>
+  </g>
+
+  <!-- timeline -->
+  <g font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="15">
+    <path d="M880 92 V252" stroke="#334155" stroke-width="2" stroke-dasharray="4 6"/>
+    <g transform="translate(864 76)">
+      <circle cx="16" cy="16" r="9" fill="#05070d" stroke="#60a5fa" stroke-width="3"/>
+      <text x="40" y="12" fill="#cbd5e1">&lt;div class="notice-box"&gt;</text>
+      <text x="40" y="32" fill="#64748b">v1 · 2021</text>
+      <rect x="290" y="0" width="112" height="28" rx="14" fill="#1e3a8a" fill-opacity=".55" stroke="#60a5fa" stroke-opacity=".6"/>
+      <text x="346" y="19" fill="#bfdbfe" text-anchor="middle">↻ migrated</text>
+    </g>
+    <g transform="translate(864 148)">
+      <circle cx="16" cy="16" r="9" fill="#05070d" stroke="#60a5fa" stroke-width="3"/>
+      <text x="40" y="12" fill="#cbd5e1">&lt;div class="notice"&gt;</text>
+      <text x="40" y="32" fill="#64748b">v2 · 2023</text>
+      <rect x="290" y="0" width="112" height="28" rx="14" fill="#1e3a8a" fill-opacity=".55" stroke="#60a5fa" stroke-opacity=".6"/>
+      <text x="346" y="19" fill="#bfdbfe" text-anchor="middle">↻ migrated</text>
+    </g>
+    <g transform="translate(864 220)">
+      <circle cx="16" cy="16" r="9" fill="#34d399" stroke="#34d399" stroke-width="3"/>
+      <text x="40" y="12" fill="#f1f5f9">&lt;aside class="notice"&gt;</text>
+      <text x="40" y="32" fill="#64748b">v3 · current</text>
+      <rect x="290" y="0" width="112" height="28" rx="14" fill="#064e3b" fill-opacity=".7" stroke="#34d399" stroke-opacity=".7"/>
+      <text x="346" y="19" fill="#a7f3d0" text-anchor="middle">✓ valid</text>
+    </g>
+  </g>
+
+  <g font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" fill="#cbd5e1">
+    <g transform="translate(226 240)">
+      <rect width="188" height="30" rx="15" fill="#0f172a" stroke="#334155"/>
+      <text x="94" y="20" text-anchor="middle">real @wordpress/blocks</text>
+    </g>
+    <g transform="translate(424 240)">
+      <rect width="150" height="30" rx="15" fill="#0f172a" stroke="#334155"/>
+      <text x="75" y="20" text-anchor="middle">deprecation replay</text>
+    </g>
+    <g transform="translate(584 240)">
+      <rect width="118" height="30" rx="15" fill="#0f172a" stroke="#334155"/>
+      <text x="59" y="20" text-anchor="middle">CI exit codes</text>
+    </g>
+    <g transform="translate(712 240)">
+      <rect width="120" height="30" rx="15" fill="#0f172a" stroke="#334155"/>
+      <text x="60" y="20" text-anchor="middle">offline report</text>
+    </g>
+  </g>
+</svg>

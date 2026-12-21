@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="928" viewBox="0 0 1200 928" role="img" aria-labelledby="t d">
+  <title id="t">btm check output for the example fixtures</title>
+  <desc id="d">Real terminal output of Block Time Machine 0.1.0 on the ten example fixtures: all ten pass, with outcomes unsupported 2, missing-registration 1, invalid 3, migrated 3, valid 1, exit code 0.</desc>
+  <metadata><desc>Block Time Machine. Designer: Pritam Sonone, https://www.digitalpritam.in, contact@digitalpritam.in</desc></metadata>
+  <rect width="1200" height="928" rx="14" fill="#0b0f19"/>
+  <rect x=".5" y=".5" width="1199" height="927" rx="14" fill="none" stroke="#1e293b"/>
+  <circle cx="24" cy="22" r="6" fill="#f87171"/><circle cx="44" cy="22" r="6" fill="#fbbf24"/><circle cx="64" cy="22" r="6" fill="#34d399"/>
+  <text x="600" y="27" fill="#64748b" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" text-anchor="middle">block-time-machine</text>
+  <path d="M0 42 H1200" stroke="#1e293b"/>
+  <g font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13">
+    <text x="24" y="64" fill="#e2e8f0" xml:space="preserve">$ npx btm check examples/notice-block/fixtures -r examples/notice-block/registrations.mjs</text>
+    <text x="24" y="83" fill="#7dd3fc" xml:space="preserve">Block Time Machine 0.1.0  mode: full</text>
+    <text x="24" y="102" fill="#fcd34d" xml:space="preserve">  [warning] @wordpress/block-editor is not loaded, so its save-time hooks (generated "wp-block-*" class names, custom</text>
+    <text x="24" y="121" fill="#fcd34d" xml:space="preserve">      class names, anchors, alignment, color, typography and spacing supports) are not applied. Blocks that rely on</text>
+    <text x="24" y="140" fill="#fcd34d" xml:space="preserve">      them can validate differently than in WordPress.</text>
+    <text x="24" y="159" fill="#cbd5e1" xml:space="preserve"></text>
+    <text x="24" y="178" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/classic-freeform.html  outcome: unsupported  expect: unsupported</text>
+    <text x="24" y="197" fill="#94a3b8" xml:space="preserve">    0  (classic content): unsupported (freeform)</text>
+    <text x="24" y="216" fill="#a7f3d0" xml:space="preserve">    1  btm-example/notice: ok</text>
+    <text x="24" y="235" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/dynamic-latest-posts.html  outcome: unsupported  expect: unsupported</text>
+    <text x="24" y="254" fill="#94a3b8" xml:space="preserve">    0  btm-example/latest-posts: unsupported (dynamic)</text>
+    <text x="24" y="273" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/missing-registration.html  outcome: missing-registration  expect:</text>
+    <text x="24" y="292" fill="#86efac" xml:space="preserve">    missing-registration</text>
+    <text x="24" y="311" fill="#fcd34d" xml:space="preserve">    0  acme/legacy-gallery: missing registration</text>
+    <text x="24" y="330" fill="#a7f3d0" xml:space="preserve">    1  btm-example/notice: ok</text>
+    <text x="24" y="349" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/notice-hand-edited.html  outcome: invalid  expect: invalid</text>
+    <text x="24" y="368" fill="#fca5a5" xml:space="preserve">    0  btm-example/notice: INVALID</text>
+    <text x="24" y="387" fill="#fecaca" xml:space="preserve">        - Expected attributes [["class","notice notice--warning",true],["role","note",true]], instead saw</text>
+    <text x="24" y="406" fill="#fecaca" xml:space="preserve">            [["class","notice notice--warning",true],["role","note",true],["style","border:2px solid red",true]].</text>
+    <text x="24" y="425" fill="#fecaca" xml:space="preserve">        - Block validation failed for `btm-example/notice`: markup does not match the output of save().</text>
+    <text x="24" y="444" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/notice-malformed-attributes.html  outcome: invalid  expect: invalid</text>
+    <text x="24" y="463" fill="#fcd34d" xml:space="preserve">    [structure] line 1: The comment attributes of "btm-example/notice" are not valid JSON. Gutenberg's parser treats</text>
+    <text x="24" y="482" fill="#fcd34d" xml:space="preserve">        them as null, so every comment-stored attribute falls back to its default.</text>
+    <text x="24" y="501" fill="#fca5a5" xml:space="preserve">    0  btm-example/notice: INVALID</text>
+    <text x="24" y="520" fill="#fecaca" xml:space="preserve">        - Expected attribute `class` of value `notice notice--info`, saw `notice notice--warning`.</text>
+    <text x="24" y="539" fill="#fecaca" xml:space="preserve">        - Block validation failed for `btm-example/notice`: markup does not match the output of save().</text>
+    <text x="24" y="558" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/notice-v1-oldest.html  outcome: migrated  expect: migrated</text>
+    <text x="24" y="577" fill="#93c5fd" xml:space="preserve">    0  btm-example/notice: migrated via deprecated[1]</text>
+    <text x="24" y="596" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/notice-v2-type-div.html  outcome: migrated  expect: migrated</text>
+    <text x="24" y="615" fill="#93c5fd" xml:space="preserve">    0  btm-example/notice: migrated via deprecated[0]</text>
+    <text x="24" y="634" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/notice-v3-current.html  outcome: valid  expect: valid</text>
+    <text x="24" y="653" fill="#a7f3d0" xml:space="preserve">    0  btm-example/notice: ok</text>
+    <text x="24" y="672" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/panel-nested-invalid.html  outcome: invalid  expect: invalid</text>
+    <text x="24" y="691" fill="#a7f3d0" xml:space="preserve">    0  btm-example/panel: ok</text>
+    <text x="24" y="710" fill="#a7f3d0" xml:space="preserve">      0.0  btm-example/notice: ok</text>
+    <text x="24" y="729" fill="#fca5a5" xml:space="preserve">      0.1  btm-example/notice: INVALID</text>
+    <text x="24" y="748" fill="#fecaca" xml:space="preserve">          - Expected attribute `role` of value `note`, saw `alert`.</text>
+    <text x="24" y="767" fill="#fecaca" xml:space="preserve">          - Block validation failed for `btm-example/notice`: markup does not match the output of save().</text>
+    <text x="24" y="786" fill="#86efac" xml:space="preserve">PASS  examples/notice-block/fixtures/panel-nested-mixed.html  outcome: migrated  expect: migrated</text>
+    <text x="24" y="805" fill="#a7f3d0" xml:space="preserve">    0  btm-example/panel: ok</text>
+    <text x="24" y="824" fill="#a7f3d0" xml:space="preserve">      0.0  btm-example/notice: ok</text>
+    <text x="24" y="843" fill="#93c5fd" xml:space="preserve">      0.1  btm-example/notice: migrated via deprecated[1]</text>
+    <text x="24" y="862" fill="#cbd5e1" xml:space="preserve"></text>
+    <text x="24" y="881" fill="#f8fafc" xml:space="preserve">10/10 fixtures passed. Outcomes: unsupported 2, missing-registration 1, invalid 3, migrated 3, valid 1. Exit code 0.</text>
+  </g>
+</svg>

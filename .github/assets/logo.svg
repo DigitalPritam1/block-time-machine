@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="t">
+  <title id="t">Block Time Machine</title>
+  <metadata><desc>Block Time Machine. Designer: Pritam Sonone, https://www.digitalpritam.in, contact@digitalpritam.in</desc></metadata>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a2e"/>
+      <stop offset="1" stop-color="#070a12"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="1" y="1" width="126" height="126" rx="27" fill="none" stroke="#7dd3fc" stroke-opacity=".18" stroke-width="2"/>
+  <!-- rewind arc -->
+  <path d="M 30.5 44.5 A 40 40 0 1 1 26 70" fill="none" stroke="url(#ac)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 18 36 L 31 46 L 40 32" fill="none" stroke="url(#ac)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- block -->
+  <rect x="44" y="44" width="40" height="40" rx="8" fill="#0b1220" stroke="#e2e8f0" stroke-width="4"/>
+  <!-- clock hands -->
+  <path d="M64 52 V64 L72 70" fill="none" stroke="#7dd3fc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="3" fill="#e2e8f0"/>
+</svg>

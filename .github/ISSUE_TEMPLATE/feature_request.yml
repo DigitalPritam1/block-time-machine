@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a capability, a new check or a report improvement.
+labels: [ enhancement, triage ]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to check or prevent? What happens today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should the lab do? Keep the ground rules in mind (never modify fixtures, mark rather than guess).
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or prior art
+      description: Links to Gutenberg source, handbook pages, issues or existing tools.

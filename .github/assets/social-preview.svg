@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="t">
+  <title id="t">Block Time Machine: a local-first Gutenberg block compatibility lab</title>
+  <metadata><desc>Block Time Machine. Designer: Pritam Sonone, https://www.digitalpritam.in, contact@digitalpritam.in</desc></metadata>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1526"/>
+      <stop offset="1" stop-color="#04060b"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#3b82f6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".8" cy=".55" r=".5">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".07"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+  <rect width="1280" height="640" fill="url(#glow)"/>
+
+  <g transform="translate(80 80) scale(.75)">
+    <rect width="128" height="128" rx="28" fill="#0b1220" stroke="#7dd3fc" stroke-opacity=".25" stroke-width="2"/>
+    <path d="M 30.5 44.5 A 40 40 0 1 1 26 70" fill="none" stroke="url(#ac)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M 18 36 L 31 46 L 40 32" fill="none" stroke="url(#ac)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="44" y="44" width="40" height="40" rx="8" fill="#0b1220" stroke="#e2e8f0" stroke-width="4"/>
+    <path d="M64 52 V64 L72 70" fill="none" stroke="#7dd3fc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="64" cy="64" r="3" fill="#e2e8f0"/>
+  </g>
+  <g font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif">
+    <text x="190" y="132" fill="#7dd3fc" font-size="22" font-weight="600" letter-spacing="3">GUTENBERG BLOCK COMPATIBILITY LAB</text>
+    <text x="80" y="270" fill="#f8fafc" font-size="84" font-weight="800" letter-spacing="-2">Block Time</text>
+    <text x="80" y="362" fill="#f8fafc" font-size="84" font-weight="800" letter-spacing="-2">Machine</text>
+    <text x="82" y="428" fill="#94a3b8" font-size="27">Replay old saved block markup against your</text>
+    <text x="82" y="464" fill="#94a3b8" font-size="27">current blocks, with real Gutenberg validation.</text>
+    <text x="82" y="560" fill="#64748b" font-size="22">valid · migrated · invalid · missing · unsupported  →  JSON, CI exit code, HTML report</text>
+  </g>
+
+  <!-- report card -->
+  <g transform="translate(770 150)" font-family="'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace" font-size="17">
+    <rect width="430" height="300" rx="18" fill="#0b1220" stroke="#334155"/>
+    <circle cx="26" cy="26" r="6" fill="#f87171"/><circle cx="46" cy="26" r="6" fill="#fbbf24"/><circle cx="66" cy="26" r="6" fill="#34d399"/>
+    <text x="94" y="31" fill="#64748b" font-size="15">btm check fixtures/</text>
+    <path d="M0 50 H430" stroke="#1e293b"/>
+    <g transform="translate(24 80)">
+      <text fill="#a7f3d0">✓ valid</text><text x="150" fill="#cbd5e1">notice-v3-current</text>
+      <text y="40" fill="#bfdbfe">↻ migrated</text><text x="150" y="40" fill="#cbd5e1">notice-v2  [0]</text>
+      <text y="80" fill="#bfdbfe">↻ migrated</text><text x="150" y="80" fill="#cbd5e1">notice-v1  [1]</text>
+      <text y="120" fill="#fecaca">✗ invalid</text><text x="150" y="120" fill="#cbd5e1">hand-edited</text>
+      <text y="160" fill="#fde68a">? missing</text><text x="150" y="160" fill="#cbd5e1">acme/legacy-gallery</text>
+      <text y="200" fill="#64748b">10/10 passed · exit 0</text>
+    </g>
+  </g>
+</svg>
