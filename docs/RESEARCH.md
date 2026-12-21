@@ -76,7 +76,10 @@ parser on every example fixture and on malformed edge cases.
 ## Prior art (existing tools and approaches)
 
 - **Gutenberg's own full-content fixture tests** (E3). The most complete
-  reference, but scoped to core blocks inside the Gutenberg monorepo.
+  reference: exact golden files for grammar output, attributes and
+  re-serialized HTML, block-editor hooks active, and a rule that every core
+  block has a fixture. Scoped to core blocks inside the Gutenberg monorepo.
+  A detailed, sourced comparison is in [COMPARISON.md](COMPARISON.md).
 - **Ad hoc Jest/Vitest tests in plugin repositories** that call `parse()`
   and assert `isValid`. Search results include community write-ups describing
   this pattern (for example "Gutenberg Block Validation in CI" and "Keep the
@@ -104,6 +107,15 @@ reporting of what could not be checked.
   each deprecation's `save` matches what `parse()` did. The lab marks this as
   `confirmed` only when the replayed attributes equal the `parse()` result;
   otherwise it is labelled a best guess.
-- **H4.** The integration tests pass against `@wordpress/blocks` 17.4.1.
-  **Not yet run**: the engine packages were not installed in the
-  environment where this was written (see README, "Status").
+- **H4 (now evidence, narrow).** The integration tests pass against
+  `@wordpress/blocks` 17.4.1 in Node v26.13.1 (run 2026-12-21). This covers
+  only the synthetic example block, not real plugin blocks or other
+  Gutenberg versions.
+
+## Findings from running it
+
+- **F1.** `@wordpress/blocks` 17.4.1's ESM build (`build-module/index.mjs`)
+  fails to import in Node 26 because it imports `api/i18n-block.json`
+  without `with { type: 'json' }`. The CommonJS build loads fine, so the lab
+  uses `require()` for all `@wordpress/*` packages, which also keeps a single
+  `@wordpress/element` instance.

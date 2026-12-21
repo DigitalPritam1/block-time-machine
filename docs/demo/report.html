@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="block-time-machine 0.1.0">
-<title>Block Time Machine report: 0/10 passed</title>
+<title>Block Time Machine report: 10/10 passed</title>
 <!--
   Block Time Machine
   Designer: Pritam Sonone
@@ -117,25 +117,25 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0;color:var(--muted);fon
 <a class="skip" href="#fixtures">Skip to fixtures</a>
 <header class="top" role="banner"><div class="wrap">
 <svg class="mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="38" rx="10" fill="var(--accent)"/><circle cx="20" cy="20" r="11" fill="none" stroke="var(--accent-ink)" stroke-width="2.5"/><path d="M20 13v7l5 3" fill="none" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linecap="round"/><path d="M8 20a12 12 0 0 1 3-8" fill="none" stroke="var(--accent-ink)" stroke-width="2.5" stroke-linecap="round"/></svg>
-<div><h1>Block Time Machine report</h1><p class="sub-title">Generated 2026-12-20T00:00:00.000Z with Node v26.13.1</p></div>
-<span class="mode structure-only">Structure only: not validated</span>
+<div><h1>Block Time Machine report</h1><p class="sub-title">Generated 2026-12-21T00:00:00.000Z with Node v26.13.1</p></div>
+<span class="mode full">Real Gutenberg validation</span>
 </div></header>
 <main id="main" class="wrap">
 <section aria-labelledby="summary-h">
 <h2 id="summary-h">Summary</h2>
 <div class="cards">
-<div class="card"><div class="num">0/10</div><div class="lbl">fixtures passed</div></div>
-<div class="card"><div class="num">10</div><div class="lbl">fixtures failed</div></div>
+<div class="card"><div class="num">10/10</div><div class="lbl">fixtures passed</div></div>
+<div class="card"><div class="num">0</div><div class="lbl">fixtures failed</div></div>
 <div class="card"><div class="num">16</div><div class="lbl">blocks analyzed</div></div>
-<div class="card"><div class="num"><code>1</code></div><div class="lbl">CI exit code</div></div>
+<div class="card"><div class="num"><code>0</code></div><div class="lbl">CI exit code</div></div>
 </div>
 <h3 class="sr-only">Blocks by status</h3>
-<ul class="counts" aria-label="Blocks by status"><li><span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported <span class="badge-extra">1</span></span></li><li><span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated <span class="badge-extra">14</span></span></li><li><span class="badge s-missing-registration"><span class="glyph" aria-hidden="true">!</span>Missing registration <span class="badge-extra">1</span></span></li></ul>
+<ul class="counts" aria-label="Blocks by status"><li><span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid <span class="badge-extra">7</span></span></li><li><span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated <span class="badge-extra">3</span></span></li><li><span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported <span class="badge-extra">2</span></span></li><li><span class="badge s-missing-registration"><span class="glyph" aria-hidden="true">!</span>Missing registration <span class="badge-extra">1</span></span></li><li><span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid <span class="badge-extra">3</span></span></li></ul>
 </section>
 <section aria-labelledby="env-h">
 <h2 id="env-h">Environment and limits</h2>
-<div class="panel"><ul class="notices"><li class="l-error"><span class="lvl">error</span>Real Gutenberg validation did not run. Missing packages: jsdom, react, react-dom, @wordpress/element, @wordpress/blocks, @wordpress/block-serialization-default-parser. Results show structure and registrations only; no block was validated.</li></ul>
-
+<div class="panel"><ul class="notices"><li class="l-info"><span class="lvl">info</span>Validation ran in Node.js with jsdom, using @wordpress/blocks directly. A browser editor can differ (for example in HTML entity decoding or DOM parsing edge cases).</li><li class="l-warning"><span class="lvl">warning</span>@wordpress/block-editor is not loaded, so its save-time hooks (generated &quot;wp-block-*&quot; class names, custom class names, anchors, alignment, color, typography and spacing supports) are not applied. Blocks that rely on them can validate differently than in WordPress.</li><li class="l-info"><span class="lvl">info</span>Only blocks registered by your registration files exist here. Core blocks are not registered unless a registration file registers them.</li><li class="l-info"><span class="lvl">info</span>No PHP runs: server-side rendering, render_callback, block.json server metadata and filters such as render_block are not evaluated.</li></ul>
+<table class="simple" style="margin-top:1rem"><caption>Engine packages</caption><thead><tr><th scope="col">Package</th><th scope="col">Version</th></tr></thead><tbody><tr><th scope="row"><code>@wordpress/blocks</code></th><td>17.4.1</td></tr><tr><th scope="row"><code>@wordpress/block-serialization-default-parser</code></th><td>6.4.1</td></tr><tr><th scope="row"><code>@wordpress/element</code></th><td>10.4.1</td></tr><tr><th scope="row"><code>react</code></th><td>19.3.1</td></tr><tr><th scope="row"><code>react-dom</code></th><td>19.3.1</td></tr><tr><th scope="row"><code>jsdom</code></th><td>31.3.0</td></tr></tbody></table>
 </div>
 </section>
 <section aria-labelledby="reg-h">
@@ -149,23 +149,26 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0;color:var(--muted);fon
 <h2 id="fix-h">Fixtures</h2>
 <form class="filters" id="filters" hidden role="search" aria-label="Filter fixtures" onsubmit="return false">
 <fieldset><legend>Show outcomes</legend>
-<label><input type="checkbox" value="not-validated" checked> Not validated (9)</label><label><input type="checkbox" value="missing-registration" checked> Missing registration (1)</label>
+<label><input type="checkbox" value="valid" checked> Valid (1)</label><label><input type="checkbox" value="migrated" checked> Migrated (3)</label><label><input type="checkbox" value="unsupported" checked> Unsupported (2)</label><label><input type="checkbox" value="missing-registration" checked> Missing registration (1)</label><label><input type="checkbox" value="invalid" checked> Invalid (3)</label>
 </fieldset>
 <label class="search-label" for="fixture-search">Search fixtures<input type="search" id="fixture-search" autocomplete="off" placeholder="File name or description"></label>
 </form>
 <p class="count-live" id="fixture-count" aria-live="polite">Showing 10 of 10 fixtures</p>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-classic-freeform-html" aria-labelledby="f-examples-notice-block-fixtures-classic-freeform-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/classic-freeform.html classic (freeform) content mixed with a block. the classic part is marked unsupported, not validated.">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-classic-freeform-html" aria-labelledby="f-examples-notice-block-fixtures-classic-freeform-html-h" data-outcome="unsupported" data-passed="true" data-search="examples/notice-block/fixtures/classic-freeform.html classic (freeform) content mixed with a block. the classic part is marked unsupported, not validated.">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-classic-freeform-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/classic-freeform.html</code></h3>
-<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+<h3 id="f-examples-notice-block-fixtures-classic-freeform-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/classic-freeform.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported</span></div>
 </header>
 <p class="desc">Classic (freeform) content mixed with a block. The classic part is marked unsupported, not validated.</p>
-<p class="verdict-reason">Expected &quot;unsupported&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;unsupported&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">f525853df7d10722</code></dd></div></dl>
 
-<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+
 <h4 class="sub">Blocks</h4>
-<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">(classic content)</code> <span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported <span class="badge-extra">classic content</span></span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> Content outside block delimiters (classic content). WordPress hands it to the Classic block (core/freeform), applying wpautop. This lab does not register or validate the Classic block; review it manually or convert it to blocks in the editor.</p></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#1</span></div></li></ol>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">(classic content)</code> <span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported <span class="badge-extra">classic content</span></span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> Content outside block delimiters (classic content). WordPress hands it to the Classic block (core/freeform), applying wpautop. This lab does not register or validate the Classic block; review it manually or convert it to blocks in the editor.</p><p class="note">Starts with: &lt;p&gt;This paragraph was written in the classic editor, before blocks.&lt;/p&gt;</p></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span> <span class="path" title="Block path">#1</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;A block added later.&quot;,
+  &quot;type&quot;: &quot;info&quot;
+}</code></pre></details></li></ol>
 
 <details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;p&gt;This paragraph was written in the classic editor, before blocks.&lt;/p&gt;
 
@@ -174,38 +177,41 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0;color:var(--muted);fon
 &lt;!-- /wp:btm-example/notice --&gt;
 </code></pre></details>
 </article>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-dynamic-latest-posts-html" aria-labelledby="f-examples-notice-block-fixtures-dynamic-latest-posts-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/dynamic-latest-posts.html dynamic block (save returns null). stored markup can be checked; server rendering cannot.">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-dynamic-latest-posts-html" aria-labelledby="f-examples-notice-block-fixtures-dynamic-latest-posts-html-h" data-outcome="unsupported" data-passed="true" data-search="examples/notice-block/fixtures/dynamic-latest-posts.html dynamic block (save returns null). stored markup can be checked; server rendering cannot.">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-dynamic-latest-posts-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/dynamic-latest-posts.html</code></h3>
-<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+<h3 id="f-examples-notice-block-fixtures-dynamic-latest-posts-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/dynamic-latest-posts.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported</span></div>
 </header>
 <p class="desc">Dynamic block (save returns null). Stored markup can be checked; server rendering cannot.</p>
-<p class="verdict-reason">Expected &quot;unsupported&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;unsupported&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">b892068bb0c80d7d</code></dd></div></dl>
 
-<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+
 <h4 class="sub">Blocks</h4>
-<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/latest-posts</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/latest-posts</code> <span class="badge s-unsupported"><span class="glyph" aria-hidden="true">○</span>Unsupported <span class="badge-extra">dynamic block</span></span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> Dynamic block: save() returns null, so the stored markup is only the comment delimiter and attributes. The server-side render (render_callback or render.php) was not executed, so front-end output and server attribute handling are not checked.</p><details class="mini"><summary>Attributes</summary><pre><code>{
   &quot;count&quot;: 3
 }</code></pre></details></li></ol>
-
+<p class="note">Re-saving with the current save() would produce identical content.</p>
 <details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/latest-posts {&quot;count&quot;:3} /--&gt;
 </code></pre></details>
 </article>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-missing-registration-html" aria-labelledby="f-examples-notice-block-fixtures-missing-registration-html-h" data-outcome="missing-registration" data-passed="false" data-search="examples/notice-block/fixtures/missing-registration.html a block from a plugin that is no longer registered, next to a valid block. must be reported, not guessed.">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-missing-registration-html" aria-labelledby="f-examples-notice-block-fixtures-missing-registration-html-h" data-outcome="missing-registration" data-passed="true" data-search="examples/notice-block/fixtures/missing-registration.html a block from a plugin that is no longer registered, next to a valid block. must be reported, not guessed.">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-missing-registration-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/missing-registration.html</code></h3>
+<h3 id="f-examples-notice-block-fixtures-missing-registration-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/missing-registration.html</code></h3>
 <div class="fixture-outcome">Outcome: <span class="badge s-missing-registration"><span class="glyph" aria-hidden="true">!</span>Missing registration</span></div>
 </header>
 <p class="desc">A block from a plugin that is no longer registered, next to a valid block. Must be reported, not guessed.</p>
-<p class="verdict-reason">Expected &quot;missing-registration&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;missing-registration&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-missing-registration"><span class="glyph" aria-hidden="true">!</span>Missing registration</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">da07b41364a68b6e</code></dd></div></dl>
 
-<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+
 <h4 class="sub">Blocks</h4>
 <ol class="tree root"><li class="node"><div class="node-head"><code class="bname">acme/legacy-gallery</code> <span class="badge s-missing-registration"><span class="glyph" aria-hidden="true">!</span>Missing registration</span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> No registration for &quot;acme/legacy-gallery&quot; was provided. In WordPress the editor keeps unknown blocks as an unsupported-block placeholder (core/missing) that preserves the original markup. Register the block in your registration file, or confirm the plugin that provided it is gone on purpose. Inner blocks below were still analyzed.</p><details class="mini"><summary>Attributes</summary><pre><code>{
   &quot;columns&quot;: 3
-}</code></pre></details></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#1</span></div></li></ol>
+}</code></pre></details></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span> <span class="path" title="Block path">#1</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;A known block next to an unknown one.&quot;,
+  &quot;type&quot;: &quot;info&quot;
+}</code></pre></details></li></ol>
 
 <details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:acme/legacy-gallery {&quot;columns&quot;:3} --&gt;
 &lt;div class=&quot;legacy-gallery legacy-gallery--3&quot;&gt;&lt;figure&gt;&lt;img src=&quot;a.jpg&quot; alt=&quot;A&quot;/&gt;&lt;/figure&gt;&lt;/div&gt;
@@ -216,18 +222,19 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0;color:var(--muted);fon
 &lt;!-- /wp:btm-example/notice --&gt;
 </code></pre></details>
 </article>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-hand-edited-html" aria-labelledby="f-examples-notice-block-fixtures-notice-hand-edited-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-hand-edited.html current markup with a hand-added inline style. no save() reproduces it, so it is invalid.">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-notice-hand-edited-html" aria-labelledby="f-examples-notice-block-fixtures-notice-hand-edited-html-h" data-outcome="invalid" data-passed="true" data-search="examples/notice-block/fixtures/notice-hand-edited.html current markup with a hand-added inline style. no save() reproduces it, so it is invalid.">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-notice-hand-edited-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-hand-edited.html</code></h3>
-<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+<h3 id="f-examples-notice-block-fixtures-notice-hand-edited-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/notice-hand-edited.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span></div>
 </header>
 <p class="desc">Current markup with a hand-added inline style. No save() reproduces it, so it is invalid.</p>
-<p class="verdict-reason">Expected &quot;invalid&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;invalid&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">5a558448d7904c85</code></dd></div></dl>
 <p class="note">Kept as a regression guard: the lab must keep flagging this, never auto-fix it.</p>
-<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+
 <h4 class="sub">Blocks</h4>
-<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> Neither the current save() nor any of the 2 registered deprecation(s) reproduces this markup. Compare the diff, then either add a deprecation (newest first in `deprecated`) whose `attributes` and `save` produce exactly this markup, or, if the markup was edited by hand or by another plugin, treat it as content to repair. In the editor this block would show the &quot;unexpected or invalid content&quot; warning. This lab changed nothing in your files.</p><ul class="issues" aria-label="Validation issues"><li>Expected attributes [[&quot;class&quot;,&quot;notice notice--warning&quot;,true],[&quot;role&quot;,&quot;note&quot;,true]], instead saw [[&quot;class&quot;,&quot;notice notice--warning&quot;,true],[&quot;role&quot;,&quot;note&quot;,true],[&quot;style&quot;,&quot;border:2px solid red&quot;,true]].</li><li>Block validation failed for `btm-example/notice`: markup does not match the output of save().</li></ul><details class="mini" open><summary>Markup diff</summary><div class="diff-wrap" tabindex="0" role="region" aria-label="Diff for btm-example/notice at 0"><table class="diff"><caption>Diff for btm-example/notice at 0<span class="legend"><span class="key k-minus" aria-hidden="true">-</span> Generated by current save() <span class="key k-plus" aria-hidden="true">+</span> Found in fixture</span></caption><tbody><tr class="d-minus"><th scope="row"><span class="sr-only">Generated by current save()</span><span aria-hidden="true">-</span></th><td><code>&lt;aside class=&quot;notice notice--warning&quot; role=&quot;note&quot;&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">Found in fixture</span><span aria-hidden="true">+</span></th><td><code>&lt;aside class=&quot;notice notice--warning&quot; role=&quot;note&quot; style=&quot;border:2px solid red&quot;&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;p class=&quot;notice__text&quot;&gt;Someone edited this in the code editor.&lt;/p&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;/aside&gt;</code></td></tr></tbody></table></div></details><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;Someone edited this in the code editor.&quot;,
   &quot;type&quot;: &quot;warning&quot;
 }</code></pre></details></li></ol>
 
@@ -236,94 +243,111 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0;color:var(--muted);fon
 &lt;!-- /wp:btm-example/notice --&gt;
 </code></pre></details>
 </article>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-malformed-attributes-html" aria-labelledby="f-examples-notice-block-fixtures-notice-malformed-attributes-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-malformed-attributes.html comment attributes are not valid json, so &quot;type&quot; falls back to its default and the markup no longer matches.">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-notice-malformed-attributes-html" aria-labelledby="f-examples-notice-block-fixtures-notice-malformed-attributes-html-h" data-outcome="invalid" data-passed="true" data-search="examples/notice-block/fixtures/notice-malformed-attributes.html comment attributes are not valid json, so &quot;type&quot; falls back to its default and the markup no longer matches.">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-notice-malformed-attributes-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-malformed-attributes.html</code></h3>
-<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+<h3 id="f-examples-notice-block-fixtures-notice-malformed-attributes-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/notice-malformed-attributes.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span></div>
 </header>
 <p class="desc">Comment attributes are not valid JSON, so &quot;type&quot; falls back to its default and the markup no longer matches.</p>
-<p class="verdict-reason">Expected &quot;invalid&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;invalid&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">e0d74e7db41af81e</code></dd></div></dl>
 
-<div class="callout warn"><h4>Structural problems</h4><ul><li>Line 1: The comment attributes of &quot;btm-example/notice&quot; are not valid JSON. Gutenberg&#39;s parser treats them as null, so every comment-stored attribute falls back to its default.</li></ul></div><p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+<div class="callout warn"><h4>Structural problems</h4><ul><li>Line 1: The comment attributes of &quot;btm-example/notice&quot; are not valid JSON. Gutenberg&#39;s parser treats them as null, so every comment-stored attribute falls back to its default.</li></ul></div>
 <h4 class="sub">Blocks</h4>
-<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div></li></ol>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> Neither the current save() nor any of the 2 registered deprecation(s) reproduces this markup. Compare the diff, then either add a deprecation (newest first in `deprecated`) whose `attributes` and `save` produce exactly this markup, or, if the markup was edited by hand or by another plugin, treat it as content to repair. In the editor this block would show the &quot;unexpected or invalid content&quot; warning. This lab changed nothing in your files.</p><ul class="issues" aria-label="Validation issues"><li>Expected attribute `class` of value `notice notice--info`, saw `notice notice--warning`.</li><li>Block validation failed for `btm-example/notice`: markup does not match the output of save().</li></ul><details class="mini" open><summary>Markup diff</summary><div class="diff-wrap" tabindex="0" role="region" aria-label="Diff for btm-example/notice at 0"><table class="diff"><caption>Diff for btm-example/notice at 0<span class="legend"><span class="key k-minus" aria-hidden="true">-</span> Generated by current save() <span class="key k-plus" aria-hidden="true">+</span> Found in fixture</span></caption><tbody><tr class="d-minus"><th scope="row"><span class="sr-only">Generated by current save()</span><span aria-hidden="true">-</span></th><td><code>&lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">Found in fixture</span><span aria-hidden="true">+</span></th><td><code>&lt;aside class=&quot;notice notice--warning&quot; role=&quot;note&quot;&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;p class=&quot;notice__text&quot;&gt;Trailing comma in the delimiter JSON.&lt;/p&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;/aside&gt;</code></td></tr></tbody></table></div></details><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;Trailing comma in the delimiter JSON.&quot;,
+  &quot;type&quot;: &quot;info&quot;,
+  &quot;className&quot;: &quot;notice--warning&quot;
+}</code></pre></details></li></ol>
 
 <details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/notice {&quot;type&quot;:&quot;warning&quot;,} --&gt;
 &lt;aside class=&quot;notice notice--warning&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;Trailing comma in the delimiter JSON.&lt;/p&gt;&lt;/aside&gt;
 &lt;!-- /wp:btm-example/notice --&gt;
 </code></pre></details>
 </article>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-v1-oldest-html" aria-labelledby="f-examples-notice-block-fixtures-notice-v1-oldest-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-v1-oldest.html v1 markup, the oldest shape, with inline formatting. should be migrated by deprecated[1].">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-notice-v1-oldest-html" aria-labelledby="f-examples-notice-block-fixtures-notice-v1-oldest-html-h" data-outcome="migrated" data-passed="true" data-search="examples/notice-block/fixtures/notice-v1-oldest.html v1 markup, the oldest shape, with inline formatting. should be migrated by deprecated[1].">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-notice-v1-oldest-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-v1-oldest.html</code></h3>
-<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+<h3 id="f-examples-notice-block-fixtures-notice-v1-oldest-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/notice-v1-oldest.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated</span></div>
 </header>
 <p class="desc">v1 markup, the oldest shape, with inline formatting. Should be migrated by deprecated[1].</p>
-<p class="verdict-reason">Expected &quot;migrated&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;migrated&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">afc84ac669a43acb</code></dd></div></dl>
 
-<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
-<h4 class="sub">Blocks</h4>
-<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div></li></ol>
 
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated <span class="badge-extra">deprecated[1]</span></span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> Matched deprecated[1]. Its migrated attributes match what parse() produced. The editor accepts this block and rewrites it with the current save() the next time the post is saved. Keep this fixture so the deprecation stays tested.</p><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;Welcome to the &lt;strong&gt;old&lt;/strong&gt; notice.&quot;,
+  &quot;type&quot;: &quot;info&quot;
+}</code></pre></details></li></ol>
+<details class="section-details"><summary>What the editor would save next time (not written to disk)</summary><div class="diff-wrap" tabindex="0" role="region" aria-label="Re-save preview for examples/notice-block/fixtures/notice-v1-oldest.html"><table class="diff"><caption>Re-save preview for examples/notice-block/fixtures/notice-v1-oldest.html<span class="legend"><span class="key k-minus" aria-hidden="true">-</span> In fixture now <span class="key k-plus" aria-hidden="true">+</span> After re-save</span></caption><tbody><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- wp:btm-example/notice --&gt;</code></td></tr><tr class="d-minus"><th scope="row"><span class="sr-only">In fixture now</span><span aria-hidden="true">-</span></th><td><code>&lt;div class=&quot;notice-box&quot;&gt;</code></td></tr><tr class="d-minus"><th scope="row"><span class="sr-only">In fixture now</span><span aria-hidden="true">-</span></th><td><code>&lt;p&gt;Welcome to the &lt;strong&gt;old&lt;/strong&gt; notice.&lt;/p&gt;</code></td></tr><tr class="d-minus"><th scope="row"><span class="sr-only">In fixture now</span><span aria-hidden="true">-</span></th><td><code>&lt;/div&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">After re-save</span><span aria-hidden="true">+</span></th><td><code>&lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">After re-save</span><span aria-hidden="true">+</span></th><td><code>&lt;p class=&quot;notice__text&quot;&gt;Welcome to the &lt;strong&gt;old&lt;/strong&gt; notice.&lt;/p&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">After re-save</span><span aria-hidden="true">+</span></th><td><code>&lt;/aside&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- /wp:btm-example/notice --&gt;</code></td></tr></tbody></table></div></details>
 <details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/notice --&gt;
 &lt;div class=&quot;notice-box&quot;&gt;&lt;p&gt;Welcome to the &lt;strong&gt;old&lt;/strong&gt; notice.&lt;/p&gt;&lt;/div&gt;
 &lt;!-- /wp:btm-example/notice --&gt;
 </code></pre></details>
 </article>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-v2-type-div-html" aria-labelledby="f-examples-notice-block-fixtures-notice-v2-type-div-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-v2-type-div.html v2 markup: a &lt;div&gt; with a type class and a &quot;text&quot; attribute. should be migrated by deprecated[0].">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-notice-v2-type-div-html" aria-labelledby="f-examples-notice-block-fixtures-notice-v2-type-div-html-h" data-outcome="migrated" data-passed="true" data-search="examples/notice-block/fixtures/notice-v2-type-div.html v2 markup: a &lt;div&gt; with a type class and a &quot;text&quot; attribute. should be migrated by deprecated[0].">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-notice-v2-type-div-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-v2-type-div.html</code></h3>
-<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+<h3 id="f-examples-notice-block-fixtures-notice-v2-type-div-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/notice-v2-type-div.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated</span></div>
 </header>
 <p class="desc">v2 markup: a &lt;div&gt; with a type class and a &quot;text&quot; attribute. Should be migrated by deprecated[0].</p>
-<p class="verdict-reason">Expected &quot;migrated&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;migrated&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">dcd2c04bf8d4fd1b</code></dd></div></dl>
 
-<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
-<h4 class="sub">Blocks</h4>
-<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
-  &quot;type&quot;: &quot;success&quot;
-}</code></pre></details></li></ol>
 
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated <span class="badge-extra">deprecated[0]</span></span> <span class="path" title="Block path">#0</span></div><p class="hint"><strong>What to do:</strong> Matched deprecated[0]. Its migrated attributes match what parse() produced. The editor accepts this block and rewrites it with the current save() the next time the post is saved. Keep this fixture so the deprecation stays tested.</p><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;type&quot;: &quot;success&quot;,
+  &quot;content&quot;: &quot;Your settings were saved.&quot;
+}</code></pre></details></li></ol>
+<details class="section-details"><summary>What the editor would save next time (not written to disk)</summary><div class="diff-wrap" tabindex="0" role="region" aria-label="Re-save preview for examples/notice-block/fixtures/notice-v2-type-div.html"><table class="diff"><caption>Re-save preview for examples/notice-block/fixtures/notice-v2-type-div.html<span class="legend"><span class="key k-minus" aria-hidden="true">-</span> In fixture now <span class="key k-plus" aria-hidden="true">+</span> After re-save</span></caption><tbody><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- wp:btm-example/notice {&quot;type&quot;:&quot;success&quot;} --&gt;</code></td></tr><tr class="d-minus"><th scope="row"><span class="sr-only">In fixture now</span><span aria-hidden="true">-</span></th><td><code>&lt;div class=&quot;notice notice--success&quot;&gt;</code></td></tr><tr class="d-minus"><th scope="row"><span class="sr-only">In fixture now</span><span aria-hidden="true">-</span></th><td><code>&lt;p&gt;Your settings were saved.&lt;/p&gt;</code></td></tr><tr class="d-minus"><th scope="row"><span class="sr-only">In fixture now</span><span aria-hidden="true">-</span></th><td><code>&lt;/div&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">After re-save</span><span aria-hidden="true">+</span></th><td><code>&lt;aside class=&quot;notice notice--success&quot; role=&quot;note&quot;&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">After re-save</span><span aria-hidden="true">+</span></th><td><code>&lt;p class=&quot;notice__text&quot;&gt;Your settings were saved.&lt;/p&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">After re-save</span><span aria-hidden="true">+</span></th><td><code>&lt;/aside&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- /wp:btm-example/notice --&gt;</code></td></tr></tbody></table></div></details>
 <details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/notice {&quot;type&quot;:&quot;success&quot;} --&gt;
 &lt;div class=&quot;notice notice--success&quot;&gt;&lt;p&gt;Your settings were saved.&lt;/p&gt;&lt;/div&gt;
 &lt;!-- /wp:btm-example/notice --&gt;
 </code></pre></details>
 </article>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-notice-v3-current-html" aria-labelledby="f-examples-notice-block-fixtures-notice-v3-current-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/notice-v3-current.html current markup (v3). should validate as-is.">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-notice-v3-current-html" aria-labelledby="f-examples-notice-block-fixtures-notice-v3-current-html-h" data-outcome="valid" data-passed="true" data-search="examples/notice-block/fixtures/notice-v3-current.html current markup (v3). should validate as-is.">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-notice-v3-current-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/notice-v3-current.html</code></h3>
-<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+<h3 id="f-examples-notice-block-fixtures-notice-v3-current-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/notice-v3-current.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span></div>
 </header>
 <p class="desc">Current markup (v3). Should validate as-is.</p>
-<p class="verdict-reason">Expected &quot;valid&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;valid&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">d76049683374581e</code></dd></div></dl>
 
-<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+
 <h4 class="sub">Blocks</h4>
-<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;Back up your site before updating.&quot;,
   &quot;type&quot;: &quot;warning&quot;
 }</code></pre></details></li></ol>
-
+<p class="note">Re-saving with the current save() would produce identical content.</p>
 <details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/notice {&quot;type&quot;:&quot;warning&quot;} --&gt;
 &lt;aside class=&quot;notice notice--warning&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;Back up your site before updating.&lt;/p&gt;&lt;/aside&gt;
 &lt;!-- /wp:btm-example/notice --&gt;
 </code></pre></details>
 </article>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-panel-nested-invalid-html" aria-labelledby="f-examples-notice-block-fixtures-panel-nested-invalid-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/panel-nested-invalid.html a valid container whose second inner block is invalid. the failure must be reported at the nested path.">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-panel-nested-invalid-html" aria-labelledby="f-examples-notice-block-fixtures-panel-nested-invalid-html-h" data-outcome="invalid" data-passed="true" data-search="examples/notice-block/fixtures/panel-nested-invalid.html a valid container whose second inner block is invalid. the failure must be reported at the nested path.">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-panel-nested-invalid-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/panel-nested-invalid.html</code></h3>
-<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+<h3 id="f-examples-notice-block-fixtures-panel-nested-invalid-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/panel-nested-invalid.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span></div>
 </header>
 <p class="desc">A valid container whose second inner block is invalid. The failure must be reported at the nested path.</p>
-<p class="verdict-reason">Expected &quot;invalid&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;invalid&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">8b8f7cd698747027</code></dd></div></dl>
 
-<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
+
 <h4 class="sub">Blocks</h4>
-<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/panel</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><ol class="tree"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0.0</span></div></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0.1</span></div></li></ol></li></ol>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/panel</code> <span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;title&quot;: &quot;Broken child&quot;
+}</code></pre></details><ol class="tree"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span> <span class="path" title="Block path">#0.0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;This one is fine.&quot;,
+  &quot;type&quot;: &quot;info&quot;
+}</code></pre></details></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-invalid"><span class="glyph" aria-hidden="true">✕</span>Invalid</span> <span class="path" title="Block path">#0.1</span></div><p class="hint"><strong>What to do:</strong> Neither the current save() nor any of the 2 registered deprecation(s) reproduces this markup. Compare the diff, then either add a deprecation (newest first in `deprecated`) whose `attributes` and `save` produce exactly this markup, or, if the markup was edited by hand or by another plugin, treat it as content to repair. In the editor this block would show the &quot;unexpected or invalid content&quot; warning. This lab changed nothing in your files.</p><ul class="issues" aria-label="Validation issues"><li>Expected attribute `role` of value `note`, saw `alert`.</li><li>Block validation failed for `btm-example/notice`: markup does not match the output of save().</li></ul><details class="mini" open><summary>Markup diff</summary><div class="diff-wrap" tabindex="0" role="region" aria-label="Diff for btm-example/notice at 0.1"><table class="diff"><caption>Diff for btm-example/notice at 0.1<span class="legend"><span class="key k-minus" aria-hidden="true">-</span> Generated by current save() <span class="key k-plus" aria-hidden="true">+</span> Found in fixture</span></caption><tbody><tr class="d-minus"><th scope="row"><span class="sr-only">Generated by current save()</span><span aria-hidden="true">-</span></th><td><code>&lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">Found in fixture</span><span aria-hidden="true">+</span></th><td><code>&lt;aside class=&quot;notice notice--info&quot; role=&quot;alert&quot;&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;p class=&quot;notice__text&quot;&gt;This one has a changed role.&lt;/p&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;/aside&gt;</code></td></tr></tbody></table></div></details><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;This one has a changed role.&quot;,
+  &quot;type&quot;: &quot;info&quot;
+}</code></pre></details></li></ol></li></ol>
 
 <details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/panel --&gt;
 &lt;section class=&quot;panel&quot;&gt;&lt;h2 class=&quot;panel__title&quot;&gt;Broken child&lt;/h2&gt;&lt;div class=&quot;panel__body&quot;&gt;&lt;!-- wp:btm-example/notice --&gt;
@@ -336,19 +360,27 @@ footer{border-top:1px solid var(--line);padding:1.25rem 0;color:var(--muted);fon
 &lt;!-- /wp:btm-example/panel --&gt;
 </code></pre></details>
 </article>
-<article class="fixture is-fail" id="f-examples-notice-block-fixtures-panel-nested-mixed-html" aria-labelledby="f-examples-notice-block-fixtures-panel-nested-mixed-html-h" data-outcome="not-validated" data-passed="false" data-search="examples/notice-block/fixtures/panel-nested-mixed.html container with inner blocks of two different ages. the panel is valid; one inner notice needs migration.">
+<article class="fixture is-pass" id="f-examples-notice-block-fixtures-panel-nested-mixed-html" aria-labelledby="f-examples-notice-block-fixtures-panel-nested-mixed-html-h" data-outcome="migrated" data-passed="true" data-search="examples/notice-block/fixtures/panel-nested-mixed.html container with inner blocks of two different ages. the panel is valid; one inner notice needs migration.">
 <header class="fixture-head">
-<h3 id="f-examples-notice-block-fixtures-panel-nested-mixed-html-h"><span class="verdict v-fail">Fail</span> <code>examples/notice-block/fixtures/panel-nested-mixed.html</code></h3>
-<div class="fixture-outcome">Outcome: <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span></div>
+<h3 id="f-examples-notice-block-fixtures-panel-nested-mixed-html-h"><span class="verdict v-pass">Pass</span> <code>examples/notice-block/fixtures/panel-nested-mixed.html</code></h3>
+<div class="fixture-outcome">Outcome: <span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated</span></div>
 </header>
 <p class="desc">Container with inner blocks of two different ages. The panel is valid; one inner notice needs migration.</p>
-<p class="verdict-reason">Expected &quot;migrated&quot;, but some blocks could not be validated without the engine.</p>
+<p class="verdict-reason">Outcome matches expectation &quot;migrated&quot;.</p>
 <dl class="meta"><div><dt>Expected</dt><dd><span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated</span></dd></div><div><dt>Source</dt><dd>synthetic</dd></div><div><dt>SHA-256</dt><dd><code class="hash">57bf4301094bb5df</code></dd></div></dl>
 
-<p class="note">Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation.</p>
-<h4 class="sub">Blocks</h4>
-<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/panel</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0</span></div><ol class="tree"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0.0</span></div></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-not-validated"><span class="glyph" aria-hidden="true">?</span>Not validated</span> <span class="path" title="Block path">#0.1</span></div></li></ol></li></ol>
 
+<h4 class="sub">Blocks</h4>
+<ol class="tree root"><li class="node"><div class="node-head"><code class="bname">btm-example/panel</code> <span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span> <span class="path" title="Block path">#0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;title&quot;: &quot;Release notes&quot;
+}</code></pre></details><ol class="tree"><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-valid"><span class="glyph" aria-hidden="true">✓</span>Valid</span> <span class="path" title="Block path">#0.0</span></div><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;Current notice inside a panel.&quot;,
+  &quot;type&quot;: &quot;info&quot;
+}</code></pre></details></li><li class="node"><div class="node-head"><code class="bname">btm-example/notice</code> <span class="badge s-migrated"><span class="glyph" aria-hidden="true">↻</span>Migrated <span class="badge-extra">deprecated[1]</span></span> <span class="path" title="Block path">#0.1</span></div><p class="hint"><strong>What to do:</strong> Matched deprecated[1]. Its migrated attributes match what parse() produced. The editor accepts this block and rewrites it with the current save() the next time the post is saved. Keep this fixture so the deprecation stays tested.</p><details class="mini"><summary>Attributes</summary><pre><code>{
+  &quot;content&quot;: &quot;Old v1 notice inside a panel.&quot;,
+  &quot;type&quot;: &quot;info&quot;
+}</code></pre></details></li></ol></li></ol>
+<details class="section-details"><summary>What the editor would save next time (not written to disk)</summary><div class="diff-wrap" tabindex="0" role="region" aria-label="Re-save preview for examples/notice-block/fixtures/panel-nested-mixed.html"><table class="diff"><caption>Re-save preview for examples/notice-block/fixtures/panel-nested-mixed.html<span class="legend"><span class="key k-minus" aria-hidden="true">-</span> In fixture now <span class="key k-plus" aria-hidden="true">+</span> After re-save</span></caption><tbody><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- wp:btm-example/panel --&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;section class=&quot;panel&quot;&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;h2 class=&quot;panel__title&quot;&gt;Release notes&lt;/h2&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;div class=&quot;panel__body&quot;&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- wp:btm-example/notice --&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;p class=&quot;notice__text&quot;&gt;Current notice inside a panel.&lt;/p&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;/aside&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- /wp:btm-example/notice --&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- wp:btm-example/notice --&gt;</code></td></tr><tr class="d-minus"><th scope="row"><span class="sr-only">In fixture now</span><span aria-hidden="true">-</span></th><td><code>&lt;div class=&quot;notice-box&quot;&gt;</code></td></tr><tr class="d-minus"><th scope="row"><span class="sr-only">In fixture now</span><span aria-hidden="true">-</span></th><td><code>&lt;p&gt;Old v1 notice inside a panel.&lt;/p&gt;</code></td></tr><tr class="d-minus"><th scope="row"><span class="sr-only">In fixture now</span><span aria-hidden="true">-</span></th><td><code>&lt;/div&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">After re-save</span><span aria-hidden="true">+</span></th><td><code>&lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">After re-save</span><span aria-hidden="true">+</span></th><td><code>&lt;p class=&quot;notice__text&quot;&gt;Old v1 notice inside a panel.&lt;/p&gt;</code></td></tr><tr class="d-plus"><th scope="row"><span class="sr-only">After re-save</span><span aria-hidden="true">+</span></th><td><code>&lt;/aside&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- /wp:btm-example/notice --&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;/div&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;/section&gt;</code></td></tr><tr class="d-same"><th scope="row"><span class="sr-only">Unchanged</span><span aria-hidden="true"></span></th><td><code>&lt;!-- /wp:btm-example/panel --&gt;</code></td></tr></tbody></table></div></details>
 <details class="section-details"><summary>Fixture source</summary><pre class="source"><code>&lt;!-- wp:btm-example/panel --&gt;
 &lt;section class=&quot;panel&quot;&gt;&lt;h2 class=&quot;panel__title&quot;&gt;Release notes&lt;/h2&gt;&lt;div class=&quot;panel__body&quot;&gt;&lt;!-- wp:btm-example/notice --&gt;
 &lt;aside class=&quot;notice notice--info&quot; role=&quot;note&quot;&gt;&lt;p class=&quot;notice__text&quot;&gt;Current notice inside a panel.&lt;/p&gt;&lt;/aside&gt;

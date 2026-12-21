@@ -2,24 +2,39 @@
   "tool": "block-time-machine",
   "toolVersion": "0.1.0",
   "schemaVersion": 1,
-  "generatedAt": "2026-12-20T00:00:00.000Z",
+  "generatedAt": "2026-12-21T00:00:00.000Z",
   "environment": {
-    "mode": "structure-only",
+    "mode": "full",
     "node": "v26.13.1",
-    "engine": null,
-    "missingPackages": [
-      "jsdom",
-      "react",
-      "react-dom",
-      "@wordpress/element",
-      "@wordpress/blocks",
-      "@wordpress/block-serialization-default-parser"
-    ],
+    "engine": {
+      "@wordpress/blocks": "17.4.1",
+      "@wordpress/block-serialization-default-parser": "6.4.1",
+      "@wordpress/element": "10.4.1",
+      "react": "19.3.1",
+      "react-dom": "19.3.1",
+      "jsdom": "31.3.0"
+    },
+    "missingPackages": [],
     "notices": [
       {
-        "level": "error",
-        "code": "engine-unavailable",
-        "message": "Real Gutenberg validation did not run. Missing packages: jsdom, react, react-dom, @wordpress/element, @wordpress/blocks, @wordpress/block-serialization-default-parser. Results show structure and registrations only; no block was validated."
+        "level": "info",
+        "code": "environment-node-jsdom",
+        "message": "Validation ran in Node.js with jsdom, using @wordpress/blocks directly. A browser editor can differ (for example in HTML entity decoding or DOM parsing edge cases)."
+      },
+      {
+        "level": "warning",
+        "code": "no-block-editor-hooks",
+        "message": "@wordpress/block-editor is not loaded, so its save-time hooks (generated \"wp-block-*\" class names, custom class names, anchors, alignment, color, typography and spacing supports) are not applied. Blocks that rely on them can validate differently than in WordPress."
+      },
+      {
+        "level": "info",
+        "code": "only-provided-registrations",
+        "message": "Only blocks registered by your registration files exist here. Core blocks are not registered unless a registration file registers them."
+      },
+      {
+        "level": "info",
+        "code": "no-php",
+        "message": "No PHP runs: server-side rendering, render_callback, block.json server metadata and filters such as render_block are not evaluated."
       }
     ]
   },
@@ -54,18 +69,23 @@
   },
   "summary": {
     "fixtures": 10,
-    "passed": 0,
-    "failed": 10,
+    "passed": 10,
+    "failed": 0,
     "byOutcome": {
-      "not-validated": 9,
-      "missing-registration": 1
+      "unsupported": 2,
+      "missing-registration": 1,
+      "invalid": 3,
+      "migrated": 3,
+      "valid": 1
     },
     "blocks": {
-      "unsupported": 1,
-      "not-validated": 14,
-      "missing-registration": 1
+      "unsupported": 2,
+      "valid": 7,
+      "missing-registration": 1,
+      "invalid": 3,
+      "migrated": 3
     },
-    "exitCode": 1
+    "exitCode": 0
   },
   "fixtures": [
     {
@@ -76,13 +96,11 @@
       "source": "synthetic",
       "notes": null,
       "expect": "unsupported",
-      "outcome": "not-validated",
-      "passed": false,
-      "verdict": "Expected \"unsupported\", but some blocks could not be validated without the engine.",
+      "outcome": "unsupported",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"unsupported\".",
       "structure": [],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
@@ -91,7 +109,9 @@
           "reason": "freeform",
           "deprecation": null,
           "issues": [],
-          "notes": [],
+          "notes": [
+            "Starts with: <p>This paragraph was written in the classic editor, before blocks.</p>"
+          ],
           "hints": [
             "Content outside block delimiters (classic content). WordPress hands it to the Classic block (core/freeform), applying wpautop. This lab does not register or validate the Classic block; review it manually or convert it to blocks in the editor."
           ],
@@ -102,14 +122,17 @@
         {
           "path": "1",
           "name": "btm-example/notice",
-          "status": "not-validated",
+          "status": "valid",
           "reason": null,
           "deprecation": null,
           "issues": [],
           "notes": [],
           "hints": [],
           "diff": null,
-          "attributes": {},
+          "attributes": {
+            "content": "A block added later.",
+            "type": "info"
+          },
           "children": []
         }
       ],
@@ -124,23 +147,23 @@
       "source": "synthetic",
       "notes": null,
       "expect": "unsupported",
-      "outcome": "not-validated",
-      "passed": false,
-      "verdict": "Expected \"unsupported\", but some blocks could not be validated without the engine.",
+      "outcome": "unsupported",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"unsupported\".",
       "structure": [],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
           "name": "btm-example/latest-posts",
-          "status": "not-validated",
-          "reason": null,
+          "status": "unsupported",
+          "reason": "dynamic",
           "deprecation": null,
           "issues": [],
           "notes": [],
-          "hints": [],
+          "hints": [
+            "Dynamic block: save() returns null, so the stored markup is only the comment delimiter and attributes. The server-side render (render_callback or render.php) was not executed, so front-end output and server attribute handling are not checked."
+          ],
           "diff": null,
           "attributes": {
             "count": 3
@@ -148,7 +171,11 @@
           "children": []
         }
       ],
-      "proposed": null,
+      "proposed": {
+        "changed": false,
+        "content": "<!-- wp:btm-example/latest-posts {\"count\":3} /-->",
+        "rows": []
+      },
       "engineLog": []
     },
     {
@@ -160,12 +187,10 @@
       "notes": null,
       "expect": "missing-registration",
       "outcome": "missing-registration",
-      "passed": false,
-      "verdict": "Expected \"missing-registration\", but some blocks could not be validated without the engine.",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"missing-registration\".",
       "structure": [],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
@@ -187,14 +212,17 @@
         {
           "path": "1",
           "name": "btm-example/notice",
-          "status": "not-validated",
+          "status": "valid",
           "reason": null,
           "deprecation": null,
           "issues": [],
           "notes": [],
           "hints": [],
           "diff": null,
-          "attributes": {},
+          "attributes": {
+            "content": "A known block next to an unknown one.",
+            "type": "info"
+          },
           "children": []
         }
       ],
@@ -209,32 +237,60 @@
       "source": "synthetic",
       "notes": "Kept as a regression guard: the lab must keep flagging this, never auto-fix it.",
       "expect": "invalid",
-      "outcome": "not-validated",
-      "passed": false,
-      "verdict": "Expected \"invalid\", but some blocks could not be validated without the engine.",
+      "outcome": "invalid",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"invalid\".",
       "structure": [],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
           "name": "btm-example/notice",
-          "status": "not-validated",
+          "status": "invalid",
           "reason": null,
           "deprecation": null,
-          "issues": [],
+          "issues": [
+            "Expected attributes [[\"class\",\"notice notice--warning\",true],[\"role\",\"note\",true]], instead saw [[\"class\",\"notice notice--warning\",true],[\"role\",\"note\",true],[\"style\",\"border:2px solid red\",true]].",
+            "Block validation failed for `btm-example/notice`: markup does not match the output of save()."
+          ],
           "notes": [],
-          "hints": [],
-          "diff": null,
+          "hints": [
+            "Neither the current save() nor any of the 2 registered deprecation(s) reproduces this markup. Compare the diff, then either add a deprecation (newest first in `deprecated`) whose `attributes` and `save` produce exactly this markup, or, if the markup was edited by hand or by another plugin, treat it as content to repair. In the editor this block would show the \"unexpected or invalid content\" warning. This lab changed nothing in your files."
+          ],
+          "diff": {
+            "generated": "<aside class=\"notice notice--warning\" role=\"note\"><p class=\"notice__text\">Someone edited this in the code editor.</p></aside>",
+            "stored": "<aside class=\"notice notice--warning\" role=\"note\" style=\"border:2px solid red\"><p class=\"notice__text\">Someone edited this in the code editor.</p></aside>",
+            "rows": [
+              {
+                "op": "-",
+                "text": "<aside class=\"notice notice--warning\" role=\"note\">"
+              },
+              {
+                "op": "+",
+                "text": "<aside class=\"notice notice--warning\" role=\"note\" style=\"border:2px solid red\">"
+              },
+              {
+                "op": " ",
+                "text": "<p class=\"notice__text\">Someone edited this in the code editor.</p>"
+              },
+              {
+                "op": " ",
+                "text": "</aside>"
+              }
+            ]
+          },
           "attributes": {
+            "content": "Someone edited this in the code editor.",
             "type": "warning"
           },
           "children": []
         }
       ],
       "proposed": null,
-      "engineLog": []
+      "engineLog": [
+        "Block validation: Expected attributes [[\"class\",\"notice notice--warning\",true],[\"role\",\"note\",true]], instead saw [[\"class\",\"notice notice--warning\",true],[\"role\",\"note\",true],[\"style\",\"border:2px solid red\",true]].",
+        "Block validation: Block validation failed for `btm-example/notice` (btm-example/notice).\n\nContent generated by `save` function:\n\n<aside class=\"notice notice--warning\" role=\"note\"><p class=\"notice__text\">Someone edited this in the code editor.</p></aside>\n\nContent retrieved from post body:\n\n<aside class=\"notice notice--warning\" role=\"note\" style=\"border:2px solid red\"><p class=\"notice__text\">Someone edited this in the code editor.</p></aside>"
+      ]
     },
     {
       "id": "examples/notice-block/fixtures/notice-malformed-attributes.html",
@@ -244,9 +300,9 @@
       "source": "synthetic",
       "notes": null,
       "expect": "invalid",
-      "outcome": "not-validated",
-      "passed": false,
-      "verdict": "Expected \"invalid\", but some blocks could not be validated without the engine.",
+      "outcome": "invalid",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"invalid\".",
       "structure": [
         {
           "code": "invalid-attributes-json",
@@ -255,26 +311,57 @@
           "message": "The comment attributes of \"btm-example/notice\" are not valid JSON. Gutenberg's parser treats them as null, so every comment-stored attribute falls back to its default."
         }
       ],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
           "name": "btm-example/notice",
-          "status": "not-validated",
+          "status": "invalid",
           "reason": null,
           "deprecation": null,
-          "issues": [],
+          "issues": [
+            "Expected attribute `class` of value `notice notice--info`, saw `notice notice--warning`.",
+            "Block validation failed for `btm-example/notice`: markup does not match the output of save()."
+          ],
           "notes": [],
-          "hints": [],
-          "diff": null,
-          "attributes": {},
+          "hints": [
+            "Neither the current save() nor any of the 2 registered deprecation(s) reproduces this markup. Compare the diff, then either add a deprecation (newest first in `deprecated`) whose `attributes` and `save` produce exactly this markup, or, if the markup was edited by hand or by another plugin, treat it as content to repair. In the editor this block would show the \"unexpected or invalid content\" warning. This lab changed nothing in your files."
+          ],
+          "diff": {
+            "generated": "<aside class=\"notice notice--info\" role=\"note\"><p class=\"notice__text\">Trailing comma in the delimiter JSON.</p></aside>",
+            "stored": "<aside class=\"notice notice--warning\" role=\"note\"><p class=\"notice__text\">Trailing comma in the delimiter JSON.</p></aside>",
+            "rows": [
+              {
+                "op": "-",
+                "text": "<aside class=\"notice notice--info\" role=\"note\">"
+              },
+              {
+                "op": "+",
+                "text": "<aside class=\"notice notice--warning\" role=\"note\">"
+              },
+              {
+                "op": " ",
+                "text": "<p class=\"notice__text\">Trailing comma in the delimiter JSON.</p>"
+              },
+              {
+                "op": " ",
+                "text": "</aside>"
+              }
+            ]
+          },
+          "attributes": {
+            "content": "Trailing comma in the delimiter JSON.",
+            "type": "info",
+            "className": "notice--warning"
+          },
           "children": []
         }
       ],
       "proposed": null,
-      "engineLog": []
+      "engineLog": [
+        "Block validation: Expected attribute `class` of value `notice notice--info`, saw `notice notice--warning`.",
+        "Block validation: Block validation failed for `btm-example/notice` (btm-example/notice).\n\nContent generated by `save` function:\n\n<aside class=\"notice notice--info\" role=\"note\"><p class=\"notice__text\">Trailing comma in the delimiter JSON.</p></aside>\n\nContent retrieved from post body:\n\n<aside class=\"notice notice--warning\" role=\"note\"><p class=\"notice__text\">Trailing comma in the delimiter JSON.</p></aside>"
+      ]
     },
     {
       "id": "examples/notice-block/fixtures/notice-v1-oldest.html",
@@ -284,29 +371,73 @@
       "source": "synthetic",
       "notes": null,
       "expect": "migrated",
-      "outcome": "not-validated",
-      "passed": false,
-      "verdict": "Expected \"migrated\", but some blocks could not be validated without the engine.",
+      "outcome": "migrated",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"migrated\".",
       "structure": [],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
           "name": "btm-example/notice",
-          "status": "not-validated",
+          "status": "migrated",
           "reason": null,
-          "deprecation": null,
+          "deprecation": {
+            "index": 1,
+            "confirmed": true,
+            "via": "save-match"
+          },
           "issues": [],
           "notes": [],
-          "hints": [],
+          "hints": [
+            "Matched deprecated[1]. Its migrated attributes match what parse() produced. The editor accepts this block and rewrites it with the current save() the next time the post is saved. Keep this fixture so the deprecation stays tested."
+          ],
           "diff": null,
-          "attributes": {},
+          "attributes": {
+            "content": "Welcome to the <strong>old</strong> notice.",
+            "type": "info"
+          },
           "children": []
         }
       ],
-      "proposed": null,
+      "proposed": {
+        "changed": true,
+        "content": "<!-- wp:btm-example/notice -->\n<aside class=\"notice notice--info\" role=\"note\"><p class=\"notice__text\">Welcome to the <strong>old</strong> notice.</p></aside>\n<!-- /wp:btm-example/notice -->",
+        "rows": [
+          {
+            "op": " ",
+            "text": "<!-- wp:btm-example/notice -->"
+          },
+          {
+            "op": "-",
+            "text": "<div class=\"notice-box\">"
+          },
+          {
+            "op": "-",
+            "text": "<p>Welcome to the <strong>old</strong> notice.</p>"
+          },
+          {
+            "op": "-",
+            "text": "</div>"
+          },
+          {
+            "op": "+",
+            "text": "<aside class=\"notice notice--info\" role=\"note\">"
+          },
+          {
+            "op": "+",
+            "text": "<p class=\"notice__text\">Welcome to the <strong>old</strong> notice.</p>"
+          },
+          {
+            "op": "+",
+            "text": "</aside>"
+          },
+          {
+            "op": " ",
+            "text": "<!-- /wp:btm-example/notice -->"
+          }
+        ]
+      },
       "engineLog": []
     },
     {
@@ -317,31 +448,73 @@
       "source": "synthetic",
       "notes": null,
       "expect": "migrated",
-      "outcome": "not-validated",
-      "passed": false,
-      "verdict": "Expected \"migrated\", but some blocks could not be validated without the engine.",
+      "outcome": "migrated",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"migrated\".",
       "structure": [],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
           "name": "btm-example/notice",
-          "status": "not-validated",
+          "status": "migrated",
           "reason": null,
-          "deprecation": null,
+          "deprecation": {
+            "index": 0,
+            "confirmed": true,
+            "via": "save-match"
+          },
           "issues": [],
           "notes": [],
-          "hints": [],
+          "hints": [
+            "Matched deprecated[0]. Its migrated attributes match what parse() produced. The editor accepts this block and rewrites it with the current save() the next time the post is saved. Keep this fixture so the deprecation stays tested."
+          ],
           "diff": null,
           "attributes": {
-            "type": "success"
+            "type": "success",
+            "content": "Your settings were saved."
           },
           "children": []
         }
       ],
-      "proposed": null,
+      "proposed": {
+        "changed": true,
+        "content": "<!-- wp:btm-example/notice {\"type\":\"success\"} -->\n<aside class=\"notice notice--success\" role=\"note\"><p class=\"notice__text\">Your settings were saved.</p></aside>\n<!-- /wp:btm-example/notice -->",
+        "rows": [
+          {
+            "op": " ",
+            "text": "<!-- wp:btm-example/notice {\"type\":\"success\"} -->"
+          },
+          {
+            "op": "-",
+            "text": "<div class=\"notice notice--success\">"
+          },
+          {
+            "op": "-",
+            "text": "<p>Your settings were saved.</p>"
+          },
+          {
+            "op": "-",
+            "text": "</div>"
+          },
+          {
+            "op": "+",
+            "text": "<aside class=\"notice notice--success\" role=\"note\">"
+          },
+          {
+            "op": "+",
+            "text": "<p class=\"notice__text\">Your settings were saved.</p>"
+          },
+          {
+            "op": "+",
+            "text": "</aside>"
+          },
+          {
+            "op": " ",
+            "text": "<!-- /wp:btm-example/notice -->"
+          }
+        ]
+      },
       "engineLog": []
     },
     {
@@ -352,18 +525,16 @@
       "source": "synthetic",
       "notes": null,
       "expect": "valid",
-      "outcome": "not-validated",
-      "passed": false,
-      "verdict": "Expected \"valid\", but some blocks could not be validated without the engine.",
+      "outcome": "valid",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"valid\".",
       "structure": [],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
           "name": "btm-example/notice",
-          "status": "not-validated",
+          "status": "valid",
           "reason": null,
           "deprecation": null,
           "issues": [],
@@ -371,12 +542,17 @@
           "hints": [],
           "diff": null,
           "attributes": {
+            "content": "Back up your site before updating.",
             "type": "warning"
           },
           "children": []
         }
       ],
-      "proposed": null,
+      "proposed": {
+        "changed": false,
+        "content": "<!-- wp:btm-example/notice {\"type\":\"warning\"} -->\n<aside class=\"notice notice--warning\" role=\"note\"><p class=\"notice__text\">Back up your site before updating.</p></aside>\n<!-- /wp:btm-example/notice -->",
+        "rows": []
+      },
       "engineLog": []
     },
     {
@@ -387,57 +563,92 @@
       "source": "synthetic",
       "notes": null,
       "expect": "invalid",
-      "outcome": "not-validated",
-      "passed": false,
-      "verdict": "Expected \"invalid\", but some blocks could not be validated without the engine.",
+      "outcome": "invalid",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"invalid\".",
       "structure": [],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
           "name": "btm-example/panel",
-          "status": "not-validated",
+          "status": "valid",
           "reason": null,
           "deprecation": null,
           "issues": [],
           "notes": [],
           "hints": [],
           "diff": null,
-          "attributes": {},
+          "attributes": {
+            "title": "Broken child"
+          },
           "children": [
             {
               "path": "0.0",
               "name": "btm-example/notice",
-              "status": "not-validated",
+              "status": "valid",
               "reason": null,
               "deprecation": null,
               "issues": [],
               "notes": [],
               "hints": [],
               "diff": null,
-              "attributes": {},
+              "attributes": {
+                "content": "This one is fine.",
+                "type": "info"
+              },
               "children": []
             },
             {
               "path": "0.1",
               "name": "btm-example/notice",
-              "status": "not-validated",
+              "status": "invalid",
               "reason": null,
               "deprecation": null,
-              "issues": [],
+              "issues": [
+                "Expected attribute `role` of value `note`, saw `alert`.",
+                "Block validation failed for `btm-example/notice`: markup does not match the output of save()."
+              ],
               "notes": [],
-              "hints": [],
-              "diff": null,
-              "attributes": {},
+              "hints": [
+                "Neither the current save() nor any of the 2 registered deprecation(s) reproduces this markup. Compare the diff, then either add a deprecation (newest first in `deprecated`) whose `attributes` and `save` produce exactly this markup, or, if the markup was edited by hand or by another plugin, treat it as content to repair. In the editor this block would show the \"unexpected or invalid content\" warning. This lab changed nothing in your files."
+              ],
+              "diff": {
+                "generated": "<aside class=\"notice notice--info\" role=\"note\"><p class=\"notice__text\">This one has a changed role.</p></aside>",
+                "stored": "<aside class=\"notice notice--info\" role=\"alert\"><p class=\"notice__text\">This one has a changed role.</p></aside>",
+                "rows": [
+                  {
+                    "op": "-",
+                    "text": "<aside class=\"notice notice--info\" role=\"note\">"
+                  },
+                  {
+                    "op": "+",
+                    "text": "<aside class=\"notice notice--info\" role=\"alert\">"
+                  },
+                  {
+                    "op": " ",
+                    "text": "<p class=\"notice__text\">This one has a changed role.</p>"
+                  },
+                  {
+                    "op": " ",
+                    "text": "</aside>"
+                  }
+                ]
+              },
+              "attributes": {
+                "content": "This one has a changed role.",
+                "type": "info"
+              },
               "children": []
             }
           ]
         }
       ],
       "proposed": null,
-      "engineLog": []
+      "engineLog": [
+        "Block validation: Expected attribute `role` of value `note`, saw `alert`.",
+        "Block validation: Block validation failed for `btm-example/notice` (btm-example/notice).\n\nContent generated by `save` function:\n\n<aside class=\"notice notice--info\" role=\"note\"><p class=\"notice__text\">This one has a changed role.</p></aside>\n\nContent retrieved from post body:\n\n<aside class=\"notice notice--info\" role=\"alert\"><p class=\"notice__text\">This one has a changed role.</p></aside>"
+      ]
     },
     {
       "id": "examples/notice-block/fixtures/panel-nested-mixed.html",
@@ -447,56 +658,153 @@
       "source": "synthetic",
       "notes": null,
       "expect": "migrated",
-      "outcome": "not-validated",
-      "passed": false,
-      "verdict": "Expected \"migrated\", but some blocks could not be validated without the engine.",
+      "outcome": "migrated",
+      "passed": true,
+      "verdict": "Outcome matches expectation \"migrated\".",
       "structure": [],
-      "analysisNotes": [
-        "Not validated: the Gutenberg engine packages are not installed, so only structure and registrations were checked. Run `npm install` (see README) for real validation."
-      ],
+      "analysisNotes": [],
       "blocks": [
         {
           "path": "0",
           "name": "btm-example/panel",
-          "status": "not-validated",
+          "status": "valid",
           "reason": null,
           "deprecation": null,
           "issues": [],
           "notes": [],
           "hints": [],
           "diff": null,
-          "attributes": {},
+          "attributes": {
+            "title": "Release notes"
+          },
           "children": [
             {
               "path": "0.0",
               "name": "btm-example/notice",
-              "status": "not-validated",
+              "status": "valid",
               "reason": null,
               "deprecation": null,
               "issues": [],
               "notes": [],
               "hints": [],
               "diff": null,
-              "attributes": {},
+              "attributes": {
+                "content": "Current notice inside a panel.",
+                "type": "info"
+              },
               "children": []
             },
             {
               "path": "0.1",
               "name": "btm-example/notice",
-              "status": "not-validated",
+              "status": "migrated",
               "reason": null,
-              "deprecation": null,
+              "deprecation": {
+                "index": 1,
+                "confirmed": true,
+                "via": "save-match"
+              },
               "issues": [],
               "notes": [],
-              "hints": [],
+              "hints": [
+                "Matched deprecated[1]. Its migrated attributes match what parse() produced. The editor accepts this block and rewrites it with the current save() the next time the post is saved. Keep this fixture so the deprecation stays tested."
+              ],
               "diff": null,
-              "attributes": {},
+              "attributes": {
+                "content": "Old v1 notice inside a panel.",
+                "type": "info"
+              },
               "children": []
             }
           ]
         }
       ],
-      "proposed": null,
+      "proposed": {
+        "changed": true,
+        "content": "<!-- wp:btm-example/panel -->\n<section class=\"panel\"><h2 class=\"panel__title\">Release notes</h2><div class=\"panel__body\"><!-- wp:btm-example/notice -->\n<aside class=\"notice notice--info\" role=\"note\"><p class=\"notice__text\">Current notice inside a panel.</p></aside>\n<!-- /wp:btm-example/notice -->\n\n<!-- wp:btm-example/notice -->\n<aside class=\"notice notice--info\" role=\"note\"><p class=\"notice__text\">Old v1 notice inside a panel.</p></aside>\n<!-- /wp:btm-example/notice --></div></section>\n<!-- /wp:btm-example/panel -->",
+        "rows": [
+          {
+            "op": " ",
+            "text": "<!-- wp:btm-example/panel -->"
+          },
+          {
+            "op": " ",
+            "text": "<section class=\"panel\">"
+          },
+          {
+            "op": " ",
+            "text": "<h2 class=\"panel__title\">Release notes</h2>"
+          },
+          {
+            "op": " ",
+            "text": "<div class=\"panel__body\">"
+          },
+          {
+            "op": " ",
+            "text": "<!-- wp:btm-example/notice -->"
+          },
+          {
+            "op": " ",
+            "text": "<aside class=\"notice notice--info\" role=\"note\">"
+          },
+          {
+            "op": " ",
+            "text": "<p class=\"notice__text\">Current notice inside a panel.</p>"
+          },
+          {
+            "op": " ",
+            "text": "</aside>"
+          },
+          {
+            "op": " ",
+            "text": "<!-- /wp:btm-example/notice -->"
+          },
+          {
+            "op": " ",
+            "text": "<!-- wp:btm-example/notice -->"
+          },
+          {
+            "op": "-",
+            "text": "<div class=\"notice-box\">"
+          },
+          {
+            "op": "-",
+            "text": "<p>Old v1 notice inside a panel.</p>"
+          },
+          {
+            "op": "-",
+            "text": "</div>"
+          },
+          {
+            "op": "+",
+            "text": "<aside class=\"notice notice--info\" role=\"note\">"
+          },
+          {
+            "op": "+",
+            "text": "<p class=\"notice__text\">Old v1 notice inside a panel.</p>"
+          },
+          {
+            "op": "+",
+            "text": "</aside>"
+          },
+          {
+            "op": " ",
+            "text": "<!-- /wp:btm-example/notice -->"
+          },
+          {
+            "op": " ",
+            "text": "</div>"
+          },
+          {
+            "op": " ",
+            "text": "</section>"
+          },
+          {
+            "op": " ",
+            "text": "<!-- /wp:btm-example/panel -->"
+          }
+        ]
+      },
       "engineLog": []
     }
   ]

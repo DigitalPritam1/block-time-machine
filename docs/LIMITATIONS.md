@@ -26,6 +26,18 @@ than being guessed.
 - **not-validated**: the engine packages are not installed. Structure and
   registrations were checked; markup was not.
 
+## Assertion depth
+
+- **Only the outcome category is asserted.** A migration that produces wrong
+  attributes or different saved HTML, while still validating, passes. Gutenberg's
+  own fixture suite catches this with committed `.json` and `.serialized.html`
+  golden files; this lab shows attributes and a re-save preview but does not
+  compare them to anything. See [COMPARISON.md](COMPARISON.md).
+- **No coverage check.** Nothing warns when a block or a `deprecated[i]` has no
+  fixture.
+- **Gutenberg-format expected files are ignored** (`.parsed.json`, `.json`,
+  `.serialized.html`).
+
 ## Analysis caveats
 
 - **Deprecation attribution is diagnostic.** The pass/fail verdict comes from

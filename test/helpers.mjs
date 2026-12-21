@@ -24,7 +24,9 @@ export async function engineSkip() {
 	const engine = await engineStatus();
 	return engine.available
 		? false
-		: `Gutenberg engine not installed (missing: ${ engine.missing.join( ', ' ) }${ engine.error ? `; ${ engine.error }` : '' }). Run npm install.`;
+		: engine.error
+		? `Gutenberg engine failed to load: ${ engine.error }`
+		: `Gutenberg engine not installed (missing: ${ engine.missing.join( ', ' ) }). Run npm install.`;
 }
 
 export async function tempCopy( files ) {
