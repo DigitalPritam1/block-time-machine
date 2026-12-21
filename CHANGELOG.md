@@ -28,6 +28,9 @@ First vertical slice.
 
 ### Fixed
 
+- Test script works on Node 22 and 24: `node --test test/` only accepts a
+  directory on newer Node, so it now uses an explicit glob. Found by CI.
+
 - Load the CommonJS builds of `@wordpress/*`: the ESM build of
   `@wordpress/blocks` 17.4.1 imports JSON without the import attribute Node
   requires.

@@ -37,7 +37,8 @@ fixtures.
 
 > [!NOTE]
 > **Status (v0.1.0, 2026-12-21).** All 32 tests pass against real
-> `@wordpress/blocks` 17.4.1 in Node v26.13.1, including 10 integration tests
+> `@wordpress/blocks` 17.4.1 locally (Node v26.13.1) and in CI (Node 22 and
+> 24), including 10 integration tests
 > for old, migrated, invalid, nested, missing, dynamic and classic fixtures.
 > It has only been run against that one Gutenberg version and only on the
 > synthetic example block. See [Status and gaps](#status-and-gaps).
