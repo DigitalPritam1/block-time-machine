@@ -99,11 +99,16 @@ export async function loadEngine() {
 		}
 	}
 
+	// Loaded through the CommonJS builds: the ESM build of @wordpress/blocks
+	// 17.4.1 imports a .json file without `with { type: 'json' }`, which Node
+	// rejects. Using require() for all three also guarantees blocks and the
+	// registration file share one @wordpress/element instance (RawHTML is
+	// compared by identity during serialization).
 	const wpImporters = {
-		'@wordpress/element': () => import( '@wordpress/element' ),
-		'@wordpress/blocks': () => import( '@wordpress/blocks' ),
+		'@wordpress/element': () => require( '@wordpress/element' ),
+		'@wordpress/blocks': () => require( '@wordpress/blocks' ),
 		'@wordpress/block-serialization-default-parser': () =>
-			import( '@wordpress/block-serialization-default-parser' ),
+			require( '@wordpress/block-serialization-default-parser' ),
 	};
 	if ( missing.length === 0 ) {
 		for ( const [ name, load ] of Object.entries( wpImporters ) ) {
