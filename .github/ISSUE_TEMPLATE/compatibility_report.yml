@@ -1,0 +1,52 @@
+name: Result differs from WordPress
+description: The lab says valid, migrated or invalid, but the real block editor disagrees.
+labels: [ compatibility, triage ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        These reports are the most useful kind: they show where the Node environment differs from the editor.
+        Read [docs/LIMITATIONS.md](https://github.com/DigitalPritam1/block-time-machine/blob/main/docs/LIMITATIONS.md) first; some differences (block-editor hooks, PHP rendering) are already known.
+  - type: dropdown
+    id: lab
+    attributes:
+      label: What the lab reported
+      options: [ valid, migrated, invalid, missing-registration, unsupported, error ]
+    validations:
+      required: true
+  - type: dropdown
+    id: editor
+    attributes:
+      label: What the block editor did
+      options:
+        - Opened without a warning, no change on save
+        - Opened without a warning, markup changed on save (migrated)
+        - Showed "unexpected or invalid content"
+        - Something else (describe below)
+    validations:
+      required: true
+  - type: input
+    id: wp
+    attributes:
+      label: WordPress and Gutenberg versions
+      placeholder: "WordPress 7.0, Gutenberg plugin 23.x or none"
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Fixture
+      description: Synthetic or public content only.
+      render: html
+    validations:
+      required: true
+  - type: textarea
+    id: registration
+    attributes:
+      label: Registration file or block source link
+      render: js
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Block supports used (className, anchor, color...), browser console messages, screenshots.

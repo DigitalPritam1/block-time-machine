@@ -1,0 +1,35 @@
+name: Fixture contribution
+description: Share a historical markup pattern worth testing.
+labels: [ fixtures ]
+body:
+  - type: markdown
+    attributes:
+      value: Fixtures must be synthetic or from public sources you may share. Strip any personal data.
+  - type: input
+    id: block
+    attributes:
+      label: Block and version range
+      placeholder: "core/paragraph markup from WordPress 5.x, or acme/notice v1"
+    validations:
+      required: true
+  - type: textarea
+    id: markup
+    attributes:
+      label: Serialized markup
+      render: html
+    validations:
+      required: true
+  - type: dropdown
+    id: expect
+    attributes:
+      label: Expected outcome
+      options: [ valid, migrated, invalid, missing-registration, unsupported, not sure ]
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: "synthetic, or a public URL"
+    validations:
+      required: true

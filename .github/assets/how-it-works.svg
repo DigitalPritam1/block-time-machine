@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" aria-labelledby="t d">
+  <title id="t">How Block Time Machine works</title>
+  <desc id="d">Inputs: historical block fixtures and your block registrations. Both go into the real Gutenberg engine: parse, validate, then try deprecations newest first. Each block gets a status: valid, migrated, invalid, missing registration or unsupported. Outputs: a terminal summary, a JSON file, a CI exit code and an offline HTML report. Fixtures are read only.</desc>
+  <metadata><desc>Block Time Machine. Designer: Pritam Sonone, https://www.digitalpritam.in, contact@digitalpritam.in</desc></metadata>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="460" rx="20" fill="#0b0f19"/>
+  <g font-family="Inter, 'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" fill="#e2e8f0">
+    <text x="40" y="52" font-size="13" font-weight="700" fill="#7dd3fc" letter-spacing="2">INPUTS</text>
+    <text x="400" y="52" font-size="13" font-weight="700" fill="#7dd3fc" letter-spacing="2">REAL GUTENBERG ENGINE (NODE + JSDOM)</text>
+    <text x="900" y="52" font-size="13" font-weight="700" fill="#7dd3fc" letter-spacing="2">OUTPUTS</text>
+
+    <!-- inputs -->
+    <g transform="translate(40 80)">
+      <rect width="280" height="130" rx="14" fill="#111827" stroke="#334155"/>
+      <text x="20" y="36" font-size="19" font-weight="600">Historical fixtures</text>
+      <text x="20" y="64" font-size="14" fill="#94a3b8" font-family="'SF Mono', Menlo, Consolas, monospace">notice-v1.html</text>
+      <text x="20" y="86" font-size="14" fill="#94a3b8" font-family="'SF Mono', Menlo, Consolas, monospace">notice-v1.meta.json</text>
+      <text x="20" y="112" font-size="13" fill="#64748b">read only, SHA-256 hashed</text>
+    </g>
+    <g transform="translate(40 240)">
+      <rect width="280" height="130" rx="14" fill="#111827" stroke="#334155"/>
+      <text x="20" y="36" font-size="19" font-weight="600">Your registrations</text>
+      <text x="20" y="64" font-size="14" fill="#94a3b8" font-family="'SF Mono', Menlo, Consolas, monospace">registerBlockType(</text>
+      <text x="20" y="86" font-size="14" fill="#94a3b8" font-family="'SF Mono', Menlo, Consolas, monospace">  save, deprecated )</text>
+      <text x="20" y="112" font-size="13" fill="#64748b">plain ES module, no build step</text>
+    </g>
+
+    <path d="M320 145 C 360 145, 360 225, 396 225" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M320 305 C 360 305, 360 225, 396 225" fill="none" stroke="#64748b" stroke-width="2"/>
+
+    <!-- engine -->
+    <g transform="translate(400 80)">
+      <rect width="440" height="290" rx="16" fill="#0f172a" stroke="#3b82f6" stroke-opacity=".6"/>
+      <g font-size="15">
+        <rect x="20" y="20" width="400" height="44" rx="10" fill="#1e293b"/>
+        <text x="40" y="48"><tspan fill="#7dd3fc">1</tspan>  parse()  block tree, attributes</text>
+        <rect x="20" y="74" width="400" height="44" rx="10" fill="#1e293b"/>
+        <text x="40" y="102"><tspan fill="#7dd3fc">2</tspan>  validateBlock()  stored vs save()</text>
+        <rect x="20" y="128" width="400" height="44" rx="10" fill="#1e293b"/>
+        <text x="40" y="156"><tspan fill="#7dd3fc">3</tspan>  deprecated[0..n]  newest first, migrate()</text>
+      </g>
+      <g font-size="13" font-weight="600">
+        <rect x="20" y="190" width="84" height="28" rx="14" fill="#064e3b"/><text x="62" y="209" text-anchor="middle" fill="#a7f3d0">✓ valid</text>
+        <rect x="112" y="190" width="106" height="28" rx="14" fill="#1e3a8a"/><text x="165" y="209" text-anchor="middle" fill="#bfdbfe">↻ migrated</text>
+        <rect x="226" y="190" width="94" height="28" rx="14" fill="#7f1d1d"/><text x="273" y="209" text-anchor="middle" fill="#fecaca">✗ invalid</text>
+        <rect x="20" y="226" width="196" height="28" rx="14" fill="#78350f"/><text x="118" y="245" text-anchor="middle" fill="#fde68a">? missing registration</text>
+        <rect x="224" y="226" width="140" height="28" rx="14" fill="#334155"/><text x="294" y="245" text-anchor="middle" fill="#e2e8f0">○ unsupported</text>
+      </g>
+    </g>
+
+    <path d="M840 225 H 896" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- outputs -->
+    <g font-size="16">
+      <g transform="translate(900 80)"><rect width="260" height="60" rx="12" fill="#111827" stroke="#334155"/><text x="20" y="37">Terminal summary</text></g>
+      <g transform="translate(900 156)"><rect width="260" height="60" rx="12" fill="#111827" stroke="#334155"/><text x="20" y="37">JSON + schema</text></g>
+      <g transform="translate(900 232)"><rect width="260" height="60" rx="12" fill="#111827" stroke="#334155"/><text x="20" y="37">CI exit code 0 / 1 / 2 / 3</text></g>
+      <g transform="translate(900 308)"><rect width="260" height="60" rx="12" fill="#111827" stroke="#334155"/><text x="20" y="37">Offline HTML report</text></g>
+    </g>
+
+    <text x="600" y="420" font-size="14" fill="#64748b" text-anchor="middle">Never writes to fixtures. Dynamic blocks, missing registrations and environment differences are marked, not guessed.</text>
+  </g>
+</svg>

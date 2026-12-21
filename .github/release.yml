@@ -1,0 +1,18 @@
+changelog:
+  exclude:
+    labels: [ skip-changelog ]
+  categories:
+    - title: Validation and engine
+      labels: [ engine ]
+    - title: Fixtures and examples
+      labels: [ fixtures ]
+    - title: Report and accessibility
+      labels: [ report, accessibility ]
+    - title: CLI and CI
+      labels: [ cli, ci ]
+    - title: Documentation
+      labels: [ documentation ]
+    - title: Dependencies
+      labels: [ dependencies ]
+    - title: Other changes
+      labels: [ "*" ]

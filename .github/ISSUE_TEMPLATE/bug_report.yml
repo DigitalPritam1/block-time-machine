@@ -1,0 +1,49 @@
+name: Bug report
+description: The CLI, the JSON output or the report does something wrong.
+labels: [ bug, triage ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please use only synthetic or public block content. Never paste private posts.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and output
+      description: The exact `btm` command and its terminal output (or the relevant part of `--json`).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Minimal fixture
+      description: The smallest `.html` fixture that shows the problem.
+      render: html
+  - type: textarea
+    id: registration
+    attributes:
+      label: Minimal registration file
+      render: js
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "`btm --version`, `node --version`, and the engine versions printed in the report."
+      placeholder: "btm 0.1.0, Node 24.x, @wordpress/blocks 17.4.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [ "full (real engine)", "structure-only" ]
+    validations:
+      required: true
