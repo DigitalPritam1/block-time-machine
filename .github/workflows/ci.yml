@@ -36,7 +36,7 @@ jobs:
         env:
           SOURCE_DATE_EPOCH: '1797811200'
         run: node bin/btm.mjs check examples/notice-block/fixtures -r examples/notice-block/registrations.mjs --json btm-report.json --html btm-report.html -q
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && matrix.node == 24
         with:
           name: block-time-machine-report
