@@ -22,8 +22,8 @@ jobs:
       matrix:
         node: [ 22, 24 ]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -36,7 +36,7 @@ jobs:
         env:
           SOURCE_DATE_EPOCH: '1797811200'
         run: node bin/btm.mjs check examples/notice-block/fixtures -r examples/notice-block/registrations.mjs --json btm-report.json --html btm-report.html -q
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always() && matrix.node == 24
         with:
           name: block-time-machine-report
@@ -49,8 +49,8 @@ jobs:
     name: Structure-only mode exits 3
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
       # No npm install: the engine is missing on purpose.
