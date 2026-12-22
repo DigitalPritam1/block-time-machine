@@ -238,6 +238,22 @@ See [CONTRIBUTING.md](CONTRIBUTING.md), the
 markup patterns (synthetic or public, never private content) are the most
 valuable contribution.
 
+## Sponsors
+
+Block Time Machine is free and open source. If it saves you from an
+"invalid content" surprise, you can support its development:
+
+<p>
+  <a href="https://github.com/sponsors/DigitalPritam1"><img alt="Sponsor on GitHub" src="https://img.shields.io/badge/Sponsor-GitHub-ea4aaa?logo=githubsponsors&logoColor=white"></a>
+  <a href="https://buymeacoffee.com/digitalpritam"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a-coffee-ffdd00?logo=buymeacoffee&logoColor=black"></a>
+</p>
+
+Current goal: 10 sponsors, to test the lab on real WordPress plugins and
+more Gutenberg versions ([v0.2.0](https://github.com/DigitalPritam1/block-time-machine/milestone/1)).
+
+Sponsors at the Block Builder tier and above are listed here. No sponsors
+yet; you could be the first.
+
 ## License
 
 GPL-2.0-or-later, matching WordPress and the `@wordpress/*` packages.
